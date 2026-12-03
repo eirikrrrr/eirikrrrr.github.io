@@ -1,0 +1,1047 @@
+/*
+ * Tema retro: página web de los 90 (Netscape / Windows 95).
+ * Fondo blanco, texto negro, enlaces azules y morados, ventanas grises en
+ * relieve con barra de título azul marino.
+ *
+ * Reglas de legibilidad que no se negocian:
+ *  - El texto corrido usa IBM Plex Mono a 17 px con interlineado amplio;
+ *    la fuente pixelada (VT323) solo va en títulos y adornos.
+ *  - Contraste alto (> 7:1) en texto y enlaces.
+ *  - Ancho de línea limitado a ~72 caracteres.
+ *  - Enlaces siempre subrayados y foco de teclado muy visible.
+ *  - Nada se mueve salvo el cursor del nombre, que se para con
+ *    `prefers-reduced-motion`.
+ */
+
+:root {
+  --page: #ffffff;
+  --text: #1a1a1a;
+  --dim: #555555;
+  --strong: #000000;
+  --link: #0000ee;
+  --visited: #551a8b;
+  --navy: #000080;
+  --navy-2: #1084d0;
+  --ok: #007a00;
+  /* Grises de Windows 95 para el relieve */
+  --face: #c0c0c0;
+  --face-light: #dfdfdf;
+  --face-soft: #efefef;
+  --hi: #ffffff;
+  --shadow: #808080;
+  --dark: #000000;
+
+  color-scheme: light;
+}
+
+/* ── Base ────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cursor {
+    animation: none !important;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'VT323', 'IBM Plex Mono', monospace;
+  font-weight: 400;
+  color: var(--strong);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 7vw, 3.8rem);
+}
+
+h2 {
+  font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+}
+
+h3 {
+  font-size: 1.75rem;
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: 72ch;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  color: var(--strong);
+  font-weight: 600;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:visited {
+  color: var(--visited);
+}
+
+a:hover {
+  color: #cc0000;
+}
+
+/* Foco al estilo Windows 95: línea de puntos negra, bien visible. */
+:focus-visible {
+  outline: 2px dotted var(--dark);
+  outline-offset: 2px;
+}
+
+a:focus-visible {
+  background: var(--navy);
+  color: var(--hi);
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--navy);
+  color: var(--hi);
+}
+
+hr {
+  border: 0;
+  height: 0;
+  border-top: 1px solid var(--shadow);
+  border-bottom: 1px solid var(--face-light);
+  margin: 2rem 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.saltar {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  z-index: 200;
+  padding: 0.5rem 1rem;
+  background: var(--navy);
+  color: var(--hi) !important;
+  font-weight: 600;
+}
+
+.saltar:focus {
+  top: 1rem;
+}
+
+/* ── Utilidades ──────────────────────────────────────────────── */
+.pagina {
+  width: min(100% - 2rem, 64rem);
+  margin-inline: auto;
+}
+
+.tenue {
+  color: var(--dim);
+}
+
+.nota {
+  margin-top: 1rem;
+}
+
+/* El cursor viaja pegado a la última palabra: nunca baja solo a otra línea. */
+.sin-corte {
+  white-space: nowrap;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.9em;
+  margin-left: 0.15em;
+  vertical-align: -0.08em;
+  background: var(--strong);
+  animation: parpadeo 1.1s steps(1) infinite;
+}
+
+@keyframes parpadeo {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ── Cabecera ────────────────────────────────────────────────── */
+.cabecera {
+  padding: 2rem 0 1.25rem;
+}
+
+.arranque {
+  margin: 0 0 1rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--dim);
+  white-space: pre-wrap;
+}
+
+.arranque .ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.rotulo__marca {
+  font-family: 'VT323', monospace;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--strong);
+  text-decoration: none;
+}
+
+.rotulo__marca:visited {
+  color: var(--strong);
+}
+
+.rotulo__marca:hover {
+  color: var(--navy);
+}
+
+.rotulo__marca span {
+  color: var(--navy);
+}
+
+.rotulo__lema {
+  margin: 0.35rem 0 0;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+/* ── Botones ─────────────────────────────────────────────────── */
+.boton {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.35rem 1rem;
+  border: 2px solid;
+  border-color: var(--hi) var(--dark) var(--dark) var(--hi);
+  box-shadow: inset -1px -1px 0 var(--shadow), inset 1px 1px 0 var(--face-light);
+  background: var(--face);
+  color: var(--dark);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.boton:visited,
+.boton:hover {
+  color: var(--dark);
+}
+
+.boton:active {
+  border-color: var(--dark) var(--hi) var(--hi) var(--dark);
+  box-shadow: inset 1px 1px 0 var(--shadow), inset -1px -1px 0 var(--face-light);
+}
+
+/* Botón por defecto: marco negro extra, como en los diálogos de Windows. */
+.boton--primario {
+  font-weight: 600;
+  outline: 1px solid var(--dark);
+}
+
+.boton:focus-visible {
+  outline: 1px dotted var(--dark);
+  outline-offset: -6px;
+  background: var(--face);
+  color: var(--dark);
+}
+
+/* ── Menú principal (barra de herramientas) ──────────────────── */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--face);
+  border-top: 1px solid var(--hi);
+  border-bottom: 2px solid var(--shadow);
+  box-shadow: 0 1px 0 var(--dark);
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  padding-block: 0.25rem;
+}
+
+.menu a {
+  display: block;
+  padding: 0.3rem 0.7rem;
+  border: 2px solid transparent;
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.menu a:visited {
+  color: var(--dark);
+}
+
+.menu a:hover {
+  border-color: var(--hi) var(--shadow) var(--shadow) var(--hi);
+}
+
+.menu a[aria-current='page'] {
+  border-color: var(--shadow) var(--hi) var(--hi) var(--shadow);
+  background: var(--face-light);
+  font-weight: 600;
+}
+
+.menu a:focus-visible {
+  outline: 1px dotted var(--dark);
+  outline-offset: -5px;
+  background: transparent;
+  color: var(--dark);
+}
+
+/* La primera letra subrayada: el atajo de teclado de los menús de antes. */
+.menu kbd {
+  font: inherit;
+  text-decoration: underline;
+}
+
+/* ── Ventanas ────────────────────────────────────────────────── */
+.ventana {
+  margin: 2.25rem 0;
+  padding: 3px;
+  background: var(--face);
+  border: 2px solid;
+  border-color: var(--face-light) var(--dark) var(--dark) var(--face-light);
+  box-shadow: inset -1px -1px 0 var(--shadow), inset 1px 1px 0 var(--hi);
+}
+
+.ventana__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.2rem 0.25rem 0.2rem 0.5rem;
+  background: linear-gradient(90deg, var(--navy), var(--navy-2));
+}
+
+.ventana__titulo {
+  min-width: 0;
+  font-family: 'VT323', monospace;
+  font-size: clamp(1.5rem, 4vw, 1.85rem);
+  line-height: 1.1;
+  color: var(--hi);
+}
+
+.ventana__botones {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.ventana__botones span {
+  position: relative;
+  width: 1.3rem;
+  height: 1.15rem;
+  background: var(--face);
+  border: 1px solid;
+  border-color: var(--hi) var(--dark) var(--dark) var(--hi);
+}
+
+/* Minimizar, maximizar y cerrar dibujados con CSS: no dependen de glifos. */
+.ventana__botones span::before,
+.ventana__botones span::after {
+  content: '';
+  position: absolute;
+  background: var(--dark);
+}
+
+.ventana__botones .min::before {
+  left: 25%;
+  right: 30%;
+  bottom: 22%;
+  height: 2px;
+}
+
+.ventana__botones .max::before {
+  inset: 18% 22%;
+  background: none;
+  border: 1px solid var(--dark);
+  border-top-width: 2px;
+}
+
+.ventana__botones .cerrar::before,
+.ventana__botones .cerrar::after {
+  left: 20%;
+  right: 20%;
+  top: calc(50% - 1px);
+  height: 2px;
+  transform: rotate(45deg);
+}
+
+.ventana__botones .cerrar::after {
+  transform: rotate(-45deg);
+}
+
+/* El contenido va en blanco, hundido dentro del marco gris. */
+.ventana__cuerpo {
+  margin-top: 3px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--page);
+  border: 2px solid;
+  border-color: var(--shadow) var(--hi) var(--hi) var(--shadow);
+}
+
+.ventana__intro {
+  color: var(--dim);
+  margin-bottom: 1.5rem;
+}
+
+.prompt {
+  font-size: 0.9rem;
+  color: var(--dim);
+  margin: 0 0 1rem;
+}
+
+.prompt b {
+  color: var(--strong);
+  font-weight: 600;
+}
+
+/* ── Inicio / ficha ──────────────────────────────────────────── */
+.ficha {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 44rem) {
+  .ficha {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+.foto {
+  width: 10rem;
+  margin: 0;
+  padding: 0.4rem;
+  background: var(--face);
+  border: 2px solid;
+  border-color: var(--hi) var(--dark) var(--dark) var(--hi);
+}
+
+.foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  /* Foto "pixelada": se pide pequeña y se escala sin suavizar. */
+  image-rendering: pixelated;
+  border: 2px solid;
+  border-color: var(--shadow) var(--hi) var(--hi) var(--shadow);
+}
+
+.foto figcaption {
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--dark);
+  text-align: center;
+}
+
+.rol {
+  margin: 0.5rem 0 1.25rem;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.claim {
+  font-size: 1.15rem;
+  color: var(--strong);
+}
+
+.estado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 1.25rem 0 1.5rem;
+  font-size: 0.95rem;
+  list-style: none;
+}
+
+.estado li::before {
+  content: '■ ';
+  color: var(--navy);
+}
+
+.estado li:first-child::before {
+  color: var(--ok);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ── Tablas ──────────────────────────────────────────────────── */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  border: 2px solid;
+  border-color: var(--shadow) var(--hi) var(--hi) var(--shadow);
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--face);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla thead th {
+  background: var(--face);
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.tabla tbody th {
+  color: var(--strong);
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--face-soft);
+}
+
+.cifra {
+  font-family: 'VT323', monospace;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--navy);
+}
+
+/* Métricas: tres celdas en fila; en móvil, apiladas. */
+.metricas {
+  display: grid;
+  gap: 0.5rem;
+  margin: 2rem 0 0;
+}
+
+@media (min-width: 40rem) {
+  .metricas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.metricas > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 0.9rem 1.1rem;
+  background: var(--face-soft);
+  border: 2px solid;
+  border-color: var(--shadow) var(--hi) var(--hi) var(--shadow);
+}
+
+.metricas dt {
+  font-size: 0.85rem;
+  color: var(--dim);
+}
+
+.metricas dd {
+  margin: 0 0 0.25rem;
+}
+
+.metricas .unidad {
+  margin-left: 0.4rem;
+}
+
+/* ── Listas ──────────────────────────────────────────────────── */
+.lista {
+  list-style: none;
+}
+
+.lista li {
+  position: relative;
+  padding-left: 1.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.lista li::before {
+  content: '•';
+  position: absolute;
+  left: 0.2rem;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.etiquetas li {
+  font-size: 0.85rem;
+}
+
+.etiquetas li::before {
+  content: '[';
+  color: var(--dim);
+}
+
+.etiquetas li::after {
+  content: ']';
+  color: var(--dim);
+}
+
+/* ── Rejillas de tarjetas ────────────────────────────────────── */
+.rejilla {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .rejilla--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tarjeta {
+  padding: 1.25rem;
+  background: var(--page);
+  border: 1px solid var(--shadow);
+  box-shadow: 3px 3px 0 var(--face);
+}
+
+.tarjeta h3 {
+  margin-bottom: 0.6rem;
+}
+
+.tarjeta p {
+  font-size: 0.95rem;
+}
+
+.tarjeta .cifra {
+  font-size: 2.6rem;
+  margin-bottom: 0.25rem;
+}
+
+/* ── Proyectos personales ────────────────────────────────────── */
+.personales {
+  display: grid;
+  gap: 1.25rem;
+  list-style: none;
+}
+
+.personales__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.personales__cabecera h3 {
+  margin: 0;
+}
+
+.personales__estado {
+  padding: 0 0.5rem;
+  border: 1px solid var(--shadow);
+  background: var(--face-soft);
+  font-size: 0.8rem;
+}
+
+.personales__resumen {
+  color: var(--strong);
+  font-weight: 600;
+}
+
+.personales .etiquetas {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.personales__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+/* ── Experiencia (registro) ──────────────────────────────────── */
+.registro {
+  list-style: none;
+}
+
+.registro > li {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--face);
+}
+
+.registro > li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.registro__fecha {
+  display: inline-block;
+  padding: 0 0.5rem;
+  background: var(--navy);
+  color: var(--hi);
+  font-size: 0.85rem;
+}
+
+.registro h3 {
+  margin: 0.6rem 0 0.2rem;
+}
+
+.registro__empresa {
+  color: var(--dim);
+  margin-bottom: 0.9rem;
+}
+
+/* ── Listado tipo DIR (proyectos) ────────────────────────────── */
+.dir {
+  list-style: none;
+  border-top: 1px solid var(--face);
+}
+
+.dir li {
+  border-bottom: 1px solid var(--face);
+}
+
+.dir a {
+  display: grid;
+  gap: 0.3rem 1.25rem;
+  padding: 1rem 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (min-width: 48rem) {
+  .dir a {
+    grid-template-columns: 11rem 1fr;
+  }
+}
+
+.dir a:visited {
+  color: inherit;
+}
+
+/* Fila seleccionada, como en el explorador de archivos. */
+.dir a:hover,
+.dir a:focus-visible {
+  background: var(--navy);
+  color: var(--hi);
+  outline-offset: -3px;
+}
+
+.dir a:hover *,
+.dir a:focus-visible * {
+  color: var(--hi) !important;
+}
+
+.dir__cifra {
+  font-family: 'VT323', monospace;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--navy);
+}
+
+.dir__cifra small {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--dim);
+  margin-top: 0.3rem;
+}
+
+.dir__titulo {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.dir__texto {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+}
+
+/* ── Enlaces externos ────────────────────────────────────────── */
+.enlaces {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (min-width: 40rem) {
+  .enlaces {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.enlaces a,
+.enlaces span.sin-enlace {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--shadow);
+  background: var(--face-soft);
+}
+
+.enlaces .red {
+  color: var(--dim);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  align-self: center;
+}
+
+.enlaces a:focus-visible .red {
+  color: inherit;
+}
+
+/* ── Juegos y Spotify ────────────────────────────────────────── */
+.juegos {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.juegos li {
+  width: 9.5rem;
+}
+
+.juegos img {
+  display: block;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 2px solid;
+  border-color: var(--shadow) var(--hi) var(--hi) var(--shadow);
+  outline: 1px solid var(--face);
+}
+
+.juegos a {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.juegos span {
+  display: block;
+  margin-top: 0.4rem;
+}
+
+.spotify {
+  display: block;
+  width: 100%;
+  border: 2px solid;
+  border-color: var(--shadow) var(--hi) var(--hi) var(--shadow);
+}
+
+/* ── Proyecto ────────────────────────────────────────────────── */
+.migas {
+  font-size: 0.9rem;
+  color: var(--dim);
+  margin: 2rem 0 0;
+}
+
+.proyecto {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 60rem) {
+  .proyecto {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    align-items: start;
+  }
+  .proyecto__lateral {
+    position: sticky;
+    top: 4.5rem;
+  }
+}
+
+.proyecto h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 2rem;
+}
+
+.proyecto h2:first-child {
+  margin-top: 0;
+}
+
+.siguiente {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* ── CV y datos ──────────────────────────────────────────────── */
+.cv-datos {
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+}
+
+@media (min-width: 40rem) {
+  .cv-datos {
+    grid-template-columns: max-content 1fr;
+  }
+}
+
+.cv-datos dt {
+  color: var(--dim);
+}
+
+.cv-datos dd {
+  margin: 0 0 0.5rem;
+}
+
+/* ── Pie ─────────────────────────────────────────────────────── */
+.pie {
+  margin-top: 3rem;
+  padding: 1.5rem 0 3rem;
+  border-top: 1px solid var(--shadow);
+  font-size: 0.9rem;
+  color: var(--dim);
+  text-align: center;
+}
+
+.pie nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Separadores " | " entre enlaces, como en los pies de página antiguos. */
+.pie nav li + li::before {
+  content: '|';
+  margin-right: 0.5rem;
+  color: var(--shadow);
+}
+
+.sellos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1.25rem 0;
+  list-style: none;
+}
+
+/* Botones 88x31 de la web antigua, hechos en CSS. */
+.sello {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 31px;
+  padding: 0 4px;
+  background: var(--face);
+  border: 1px solid;
+  border-color: var(--hi) var(--dark) var(--dark) var(--hi);
+  color: var(--dark);
+  font-family: 'VT323', monospace;
+  font-size: 0.95rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.sello b {
+  color: var(--navy);
+  font-weight: 400;
+}
+
+/* ── Impresión ───────────────────────────────────────────────── */
+@media print {
+  .menu,
+  .ventana__botones,
+  .acciones,
+  .pie,
+  .arranque {
+    display: none !important;
+  }
+  .ventana,
+  .ventana__cuerpo {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    background: #fff;
+  }
+  .ventana__barra {
+    background: #fff;
+    border-bottom: 1px solid #000;
+    padding: 0;
+  }
+  .ventana__titulo {
+    color: #000;
+  }
+  a {
+    color: #000;
+  }
+}

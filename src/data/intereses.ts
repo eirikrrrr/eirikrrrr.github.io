@@ -17,7 +17,7 @@ export interface Perfil {
 export const aficiones: string[] = [
   'Videojuegos',
   'Música',
-  'Cacharrear con hardware',
+  'Trastear con hardware',
   'Leer sobre arquitectura de computadores',
 ];
 
@@ -50,4 +50,4 @@ export const perfiles: Perfil[] = [
 ];
 
 export const introIntereses =
-  'Contratar a alguien que no conoces es un acto de fe. Aquí está el resto de mi rastro público, por si ayuda a que sea un poco menos así.';
+  'Contratar a alguien que no conoces siempre implica cierta confianza. Aquí tienes el resto de mi presencia en internet, por si ayuda a conocerme un poco mejor.';

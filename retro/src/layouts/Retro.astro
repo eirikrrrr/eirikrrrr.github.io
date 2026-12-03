@@ -1,0 +1,125 @@
+---
+import '@fontsource/vt323/400.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '../styles/retro.css';
+import { perfil, navegacion } from '@/data/perfil';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  jsonLd?: Record<string, unknown>;
+  indexable?: boolean;
+  /** Ruta del menú que se marca como página actual (p. ej. '/cv'). */
+  actual?: string;
+}
+
+const { titulo, descripcion, jsonLd, indexable = true, actual = '/' } = Astro.props;
+
+// Con `build.format: 'file'` el pathname en build es "/cv.html": el canonical
+// tiene que ser la URL pública limpia.
+const ruta =
+  Astro.url.pathname
+    .replace(/index\.html$/, '')
+    .replace(/\.html$/, '')
+    .replace(/\/$/, '') || '/';
+const canonical = new URL(ruta, Astro.site).href;
+const ogImage = new URL('/og-image.png', Astro.site).href;
+
+const menu = [{ href: '/', texto: 'Inicio' }, ...navegacion];
+const anio = new Date().getFullYear();
+const actualizado = new Date().toISOString().slice(0, 10);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonical} />
+    {!indexable && <meta name="robots" content="noindex, follow" />}
+    <meta name="author" content={perfil.nombre} />
+    <meta name="theme-color" content="#000080" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={perfil.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+
+    {
+      jsonLd && (
+        <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+      )
+    }
+  </head>
+
+  <body>
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+    <header class="pagina cabecera">
+      <pre class="arranque" aria-hidden="true">EIRIKRRRR BIOS v1.986 · 640K OK
+Comprobando red .............. <span class="ok">[ OK ]</span>
+Cargando perfil .............. <span class="ok">[ OK ]</span></pre>
+
+      <div class="rotulo">
+        <a href="/" class="rotulo__marca"><span>C:\&gt;</span> eirikrrrr</a>
+        <p class="rotulo__lema">Página personal de {perfil.nombre} · {perfil.rol}</p>
+      </div>
+    </header>
+
+    <nav class="menu" aria-label="Principal">
+      <ul class="pagina">
+        {
+          menu.map((item) => {
+            const [primera, ...resto] = item.texto;
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={item.href === actual ? 'page' : undefined}
+                >
+                  <kbd>{primera}</kbd>{resto.join('')}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <main id="contenido" class="pagina" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="pagina pie">
+      <nav aria-label="Pie de página">
+        <ul>
+          <li><a href={`mailto:${perfil.email}`}>Email</a></li>
+          <li><a href={perfil.github} rel="me noopener">GitHub</a></li>
+          <li><a href={perfil.linkedin} rel="me noopener">LinkedIn</a></li>
+          <li><a href={perfil.cvPdf} download>CV en PDF</a></li>
+        </ul>
+      </nav>
+
+      <ul class="sellos" aria-label="Sellos decorativos">
+        <li class="sello"><span>Hecho con <b>Astro</b></span></li>
+        <li class="sello"><span>Escrito <b>a mano</b></span></li>
+        <li class="sello"><span>Desde <b>{perfil.ubicacionCorta}</b></span></li>
+      </ul>
+
+      <p>© {anio} {perfil.nombre} · Última actualización: {actualizado}</p>
+      <p>Se ve bien en cualquier pantalla, incluso en una de 640×480.</p>
+    </footer>
+
+  </body>
+</html>

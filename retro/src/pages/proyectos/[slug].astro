@@ -1,0 +1,74 @@
+---
+import Retro from '../../layouts/Retro.astro';
+import Ventana from '../../components/Ventana.astro';
+import { proyectos } from '@/data/proyectos';
+import { perfil } from '@/data/perfil';
+import { jsonLdProyecto } from '@/lib/jsonld';
+
+export function getStaticPaths() {
+  return proyectos.map((proyecto) => ({
+    params: { slug: proyecto.slug },
+    props: { proyecto },
+  }));
+}
+
+const { proyecto } = Astro.props;
+const indice = proyectos.findIndex((p) => p.slug === proyecto.slug);
+const siguiente = proyectos[(indice + 1) % proyectos.length]!;
+const archivo = `${proyecto.slug.toUpperCase().replace(/-/g, '_').slice(0, 8)}.TXT`;
+---
+
+<Retro
+  titulo={`${proyecto.tituloCorto} — ${perfil.nombreCorto}`}
+  descripcion={proyecto.descripcion}
+  jsonLd={jsonLdProyecto(proyecto)}
+  actual="/#proyectos"
+>
+  <nav class="migas" aria-label="Migas de pan">
+    C:\&gt; <a href="/">INICIO</a> \ <a href="/#proyectos">PROYECTOS</a> \ <span>{archivo}</span>
+  </nav>
+
+  <Ventana id="proyecto" titulo={proyecto.titulo} nivel="h1" comando={`TYPE ${archivo}`}>
+    <p class="claim">{proyecto.gancho}</p>
+    <ul class="etiquetas" aria-label="Tecnologías">
+      {proyecto.tecnologias.map((t) => <li>{t}</li>)}
+    </ul>
+    <hr />
+
+    <div class="proyecto">
+      <article>
+        <h2>El problema</h2>
+        <p>{proyecto.problema}</p>
+
+        <h2>Qué construí</h2>
+        {proyecto.solucion.map((p) => <p>{p}</p>)}
+
+        <h2>Resultado</h2>
+        <ul class="lista">
+          {proyecto.resultado.map((r) => <li>{r}</li>)}
+        </ul>
+      </article>
+
+      <aside class="proyecto__lateral tarjeta" aria-label="Resumen">
+        <p class="cifra">{proyecto.metrica.valor}</p>
+        <p class="tenue">{proyecto.metrica.etiqueta}</p>
+        <hr />
+        <p>¿Te interesa cómo está resuelto por dentro? Puedo entrar en detalle.</p>
+        <a class="boton boton--primario" href={`mailto:${perfil.email}`}>Hablemos</a>
+      </aside>
+    </div>
+  </Ventana>
+
+  <section class="ventana" aria-label="Siguiente proyecto">
+    <div class="ventana__cuerpo siguiente">
+      <p>
+        <span class="tenue">Siguiente archivo:</span><br />
+        <strong>{siguiente.tituloCorto}</strong>
+      </p>
+      <div class="acciones">
+        <a class="boton" href="/#proyectos">← Todos</a>
+        <a class="boton boton--primario" href={`/proyectos/${siguiente.slug}`}>Abrir →</a>
+      </div>
+    </div>
+  </section>
+</Retro>

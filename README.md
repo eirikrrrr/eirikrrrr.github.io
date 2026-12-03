@@ -5,6 +5,19 @@ Landing, currículum en HTML y PDF, y fichas técnicas de proyectos.
 
 🌐 https://eirikrrrr.github.io
 
+## Diseño publicado
+
+Desde diciembre de 2026 se publica la **variante retro** (`retro/`): aspecto de
+página web de los 90, sin JavaScript. Lee los mismos datos de `src/data/` y los
+mismos ficheros de `public/` que el diseño anterior, que sigue en `src/` y se
+puede compilar con `npm run build`. Ver [`retro/README.md`](retro/README.md).
+
+| Comando | Qué hace |
+|---|---|
+| `npm run retro:build` | Genera el sitio publicado en `dist-retro/` (lo mismo que hace la CI) |
+| `npm run retro:preview` | Sirve `dist-retro/` en local |
+| `npm run retro:check` | Comprobación de tipos y plantillas |
+
 ## Stack
 
 - **[Astro 7](https://astro.build)** — sitio estático, cero JavaScript en el cliente.

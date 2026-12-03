@@ -31,21 +31,23 @@ jobs:
         run: npm ci
 
       - name: Comprobar tipos
-        run: npm run check
+        run: npm run check && npm run retro:check
 
+      # Se publica la variante retro (retro/). Lee los mismos datos de
+      # src/data y los mismos ficheros de public/ que el diseño anterior.
       - name: Construir el sitio
-        run: npm run build
+        run: npm run retro:build
 
       # El CV en PDF se sirve tal cual desde public/cv-erick-graterol.pdf,
-      # así que el build ya lo copia a dist/ sin regenerarlo.
-      - name: Verificar que el PDF existe
-        run: test -s dist/cv-erick-graterol.pdf
+      # así que el build ya lo copia a dist-retro/ sin regenerarlo.
+      - name: Verificar que el PDF y el sitemap existen
+        run: test -s dist-retro/cv-erick-graterol.pdf && test -s dist-retro/sitemap-index.xml
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./dist-retro
 
   desplegar:
     name: Desplegar

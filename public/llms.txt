@@ -1,8 +1,8 @@
 # Erick Alejandro Graterol
 
 > Network Automation & AI Engineer. Automatiza infraestructura de red con Python y Go:
-> conexión masiva por SSH, inventarios, APIs y monitoreo automático sobre equipos
-> Mikrotik, Cisco y Juniper. Basado en Alicante, España. Disponible para incorporarse
+> conexión masiva por SSH, inventarios, APIs y monitorización automática sobre equipos
+> MikroTik, Cisco y Juniper. Basado en Valencia, España. Disponible para incorporarse
 > a un equipo, en remoto o híbrido.
 
 ## Perfil
@@ -10,14 +10,14 @@
 - **Rol**: Network Automation & AI Engineer
 - **Edad**: 23 años
 - **Nacionalidad**: venezolana, con permiso de residencia y trabajo en España (TIE/NIE)
-- **Ubicación**: Alicante, España
+- **Ubicación**: Valencia, España
 - **Experiencia**: 2 años configurando y administrando dispositivos de red
   (routers, switches, servidores, firewalls, OSPF) y 2 años desarrollando
   automatización de red.
 - **Lenguajes**: Python, Go, JavaScript
 - **Backend**: FastAPI, Django, APIs REST
 - **Bases de datos**: PostgreSQL, MariaDB, SQLite
-- **Fabricantes de red**: Mikrotik, Cisco, Juniper
+- **Fabricantes de red**: MikroTik, Cisco, Juniper
 - **Redes**: SSH masivo, OSPF, firewalls, routers y switches, Zabbix
 - **Idiomas**: español (nativo), inglés (B1)
 - **Formación**: autodidacta, sin titulación universitaria.
@@ -34,6 +34,18 @@
   generación automática de mapas topológicos de red.
 - [Bots de Slack y Discord](https://eirikrrrr.github.io/proyectos/bots-slack-discord):
   bots que exponen herramientas y datos internos como comandos de chat.
+
+## Proyectos personales
+
+- [visual-tracert](https://visualtracert.online/): plataforma web para aprender redes
+  resolviendo averías en laboratorios reales (contenedores Linux, MikroTik RouterOS,
+  Nokia SR Linux). En alpha.
+- [Wingox](https://github.com/eirikrrrr/Wingox): alternativa a WinBox para gestionar
+  routers MikroTik, con conexión a través de proxy o salto SSH. Tauri, Rust y React.
+  En desarrollo.
+- [Anime TV](https://github.com/eirikrrrr/ani-tv): reproductor de anime de escritorio
+  con streaming, addons compatibles con Stremio y Discord Rich Presence. Tauri, Rust y
+  React. En alpha.
 
 ## Contacto
 

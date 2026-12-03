@@ -27,12 +27,12 @@ export const experiencia: Puesto[] = [
     desde: '2025-01',
     hasta: null,
     resumen:
-      'Construir el tooling que automatiza el trabajo que antes hacía a mano el equipo de red.',
+      'Desarrollo las herramientas internas que automatizan el trabajo que el equipo de red hacía a mano.',
     logros: [
-      'Desarrollo de un motor de conexión concurrente capaz de operar sobre más de 10.000 dispositivos de red por SSH en una sola ejecución.',
-      'Diseño e implementación de la base de datos y la API de inventario de red, convirtiendo información dispersa en una fuente única consultable.',
-      'Automatización de la generación de mapas topológicos en Zabbix, eliminando el dibujado manual del canvas.',
-      'Scripts de configuración masiva que aplican cambios sobre parques completos de equipos de forma reproducible.',
+      'Desarrollé un motor de conexión concurrente que opera por SSH sobre más de 10.000 equipos de red en una sola ejecución.',
+      'Diseñé e implementé la base de datos y la API de inventario de red, que reúnen en una única fuente consultable información que antes estaba dispersa.',
+      'Automaticé la generación de los mapas de topología en Zabbix, que antes se dibujaban a mano.',
+      'Escribí scripts de configuración masiva que aplican el mismo cambio, de forma reproducible, sobre parques completos de equipos.',
     ],
     tecnologias: ['Python', 'SSH', 'FastAPI', 'PostgreSQL', 'Zabbix', 'Go'],
   },
@@ -44,12 +44,12 @@ export const experiencia: Puesto[] = [
     desde: '2024-01',
     hasta: '2025-01',
     resumen:
-      'Desarrollo de herramientas internas, bots y servicios backend para clientes del sector de telecomunicaciones y redes.',
+      'Desarrollé herramientas internas, bots y servicios backend para clientes del sector de las telecomunicaciones y las redes.',
     logros: [
-      'Construcción de APIs y servicios de datos a medida, desde el modelado de la base hasta el despliegue.',
-      'Desarrollo de bots de Slack y Discord conectados a sistemas internos de los clientes.',
-      'Automatización de tareas de operación que antes se hacían dispositivo por dispositivo.',
-      'Trato directo con el cliente: levantamiento de requisitos, entrega e iteración sin intermediarios.',
+      'Construí APIs y servicios de datos a medida, desde el diseño de la base de datos hasta el despliegue.',
+      'Desarrollé bots de Slack y Discord conectados a los sistemas internos de cada cliente.',
+      'Automaticé tareas de operación que antes se hacían equipo por equipo.',
+      'Trabajé directamente con cada cliente: toma de requisitos, entregas e iteraciones sin intermediarios.',
     ],
     tecnologias: ['Python', 'FastAPI', 'PostgreSQL', 'Go', 'Slack API', 'Discord API'],
   },
@@ -61,20 +61,20 @@ export const experiencia: Puesto[] = [
     desde: '2022-01',
     hasta: '2024-01',
     resumen:
-      'Configuración y administración de infraestructura de red: routers, switches, servidores y equipos de cliente.',
+      'Configuré y administré infraestructura de red: routers, switches, servidores y equipos de cliente.',
     logros: [
-      'Configuración y puesta en marcha de routers, switches, servidores y estaciones de trabajo sobre equipos Mikrotik, Cisco y Juniper.',
-      'Implementación y mantenimiento de servicios de firewall y enrutamiento dinámico con OSPF.',
-      'Administración y diagnóstico de dispositivos de red en operación.',
-      'De esta etapa salió el criterio que hoy aplico al automatizar: sé exactamente qué duele porque lo hice a mano.',
+      'Configuré y puse en marcha routers, switches, servidores y estaciones de trabajo con equipos MikroTik, Cisco y Juniper.',
+      'Implementé y mantuve firewalls y enrutamiento dinámico con OSPF.',
+      'Administré y diagnostiqué equipos de red en producción.',
+      'De esta etapa viene el criterio con el que hoy automatizo: conozco los puntos débiles del trabajo manual porque lo hice durante años.',
     ],
-    tecnologias: ['Mikrotik', 'Cisco', 'Juniper', 'OSPF', 'Firewalls', 'Servidores'],
+    tecnologias: ['MikroTik', 'Cisco', 'Juniper', 'OSPF', 'Firewalls', 'Servidores'],
   },
 ];
 
 /** Métricas del hero. Ajusta los números si no cuadran. */
 export const metricas = [
-  { valor: '2', unidad: 'años', etiqueta: 'programando automatización de red' },
-  { valor: '+10K', unidad: 'dispositivos', etiqueta: 'gestionados por código' },
+  { valor: '2', unidad: 'años', etiqueta: 'desarrollando automatización de redes' },
+  { valor: '+10K', unidad: 'equipos', etiqueta: 'gestionados desde código' },
   { valor: '+10', unidad: 'servicios', etiqueta: 'en producción' },
 ] as const;

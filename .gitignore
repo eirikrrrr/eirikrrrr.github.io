@@ -3,6 +3,8 @@ node_modules/
 
 # Salida del build
 dist/
+dist-retro/
+retro/.astro/
 .astro/
 
 # Entorno y editores

@@ -1,0 +1,116 @@
+---
+import Retro from '../layouts/Retro.astro';
+import Ventana from '../components/Ventana.astro';
+import { perfil } from '@/data/perfil';
+import { experiencia } from '@/data/experiencia';
+import { proyectos, proyectosPersonales } from '@/data/proyectos';
+import { stack } from '@/data/stack';
+import { jsonLdCv } from '@/lib/jsonld';
+
+const datos = [
+  { clave: 'Edad', valor: `${perfil.edad} años` },
+  { clave: 'Nacionalidad', valor: perfil.nacionalidad },
+  { clave: 'Situación laboral', valor: perfil.permiso },
+  { clave: 'Idiomas', valor: perfil.idiomas.map((i) => `${i.idioma} (${i.nivel})`).join(' · ') },
+  { clave: 'Disponibilidad', valor: `${perfil.modalidad} · ${perfil.ubicacion}` },
+];
+---
+
+<Retro
+  titulo={`Currículum — ${perfil.nombre}, ${perfil.rol}`}
+  descripcion={`Currículum de ${perfil.nombre}, ${perfil.rol}.`}
+  jsonLd={jsonLdCv()}
+  actual="/cv"
+>
+  <Ventana id="cv" titulo="CURRICULUM.DOC" nivel="h1" comando="PRINT CV.DOC">
+    <p class="claim"><strong>{perfil.nombre}</strong> · {perfil.rol}</p>
+    <p>
+      <a href={`mailto:${perfil.email}`}>{perfil.email}</a> ·
+      <a href={perfil.linkedin} rel="me noopener">LinkedIn</a> ·
+      <a href={perfil.github} rel="me noopener">GitHub</a> · {perfil.ubicacion}
+    </p>
+    <div class="acciones">
+      <a class="boton boton--primario" href={perfil.cvPdf} download>Descargar PDF</a>
+      <a class="boton" href={`mailto:${perfil.email}`}>Escribirme</a>
+    </div>
+  </Ventana>
+
+  <Ventana id="resumen" titulo="RESUMEN">
+    {perfil.resumenCv.map((p) => <p>{p}</p>)}
+  </Ventana>
+
+  <Ventana id="cv-experiencia" titulo="EXPERIENCIA">
+    <ol class="registro">
+      {
+        experiencia.map((p) => (
+          <li>
+            <span class="registro__fecha">{p.periodo}</span>
+            <h3>{p.cargo}</h3>
+            <p class="registro__empresa">
+              {p.empresa} · {p.ubicacion}
+            </p>
+            <ul class="lista">
+              {p.logros.map((l) => (
+                <li>{l}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </Ventana>
+
+  <Ventana id="cv-proyectos" titulo="PROYECTOS DESTACADOS">
+    <ul class="lista">
+      {
+        proyectos.map((p) => (
+          <li>
+            <a href={`/proyectos/${p.slug}`}>{p.tituloCorto}</a>: {p.gancho}
+          </li>
+        ))
+      }
+    </ul>
+  </Ventana>
+
+  <Ventana id="cv-personales" titulo="PROYECTOS PERSONALES">
+    <ul class="lista">
+      {
+        proyectosPersonales.map((p) => (
+          <li>
+            <a href={p.enlaces[0]!.url} target="_blank" rel="noopener">{p.nombre}</a>: {p.resumen}
+            <span class="tenue"> ({p.estado})</span>
+          </li>
+        ))
+      }
+    </ul>
+  </Ventana>
+
+  <Ventana id="cv-stack" titulo="STACK">
+    <table class="tabla">
+      <caption class="sr-only">Stack técnico por categoría</caption>
+      <tbody>
+        {
+          stack.map((g) => (
+            <tr>
+              <th scope="row">{g.categoria}</th>
+              <td>{g.items.join(' · ')}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </Ventana>
+
+  <Ventana id="cv-datos" titulo="DATOS">
+    <dl class="cv-datos">
+      {
+        datos.map((d) => (
+          <>
+            <dt>{d.clave}</dt>
+            <dd>{d.valor}</dd>
+          </>
+        ))
+      }
+    </dl>
+  </Ventana>
+</Retro>

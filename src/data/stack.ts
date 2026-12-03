@@ -20,7 +20,7 @@ export const stack: GrupoStack[] = [
   },
   {
     categoria: 'Fabricantes',
-    items: ['Mikrotik', 'Cisco', 'Juniper'],
+    items: ['MikroTik', 'Cisco', 'Juniper'],
   },
   {
     categoria: 'Redes y operaciones',
@@ -41,19 +41,19 @@ export const especialidades = [
   {
     titulo: 'Automatización de redes',
     descripcion:
-      'Conexión masiva por SSH, extracción de información, configuración reproducible sobre parques completos y monitoreo que se mantiene solo.',
-    items: ['Python', 'SSH concurrente', 'Mikrotik', 'Cisco', 'Juniper', 'Zabbix'],
+      'Conexión masiva por SSH, extracción de información, configuración reproducible sobre parques completos y una monitorización que se mantiene sola.',
+    items: ['Python', 'SSH concurrente', 'MikroTik', 'Cisco', 'Juniper', 'Zabbix'],
   },
   {
     titulo: 'Backend y APIs',
     descripcion:
-      'Servicios y bases de datos que convierten información dispersa en algo consultable: del modelado del esquema al endpoint en producción.',
+      'Servicios y bases de datos que convierten información dispersa en datos consultables, desde el diseño del esquema hasta el endpoint en producción.',
     items: ['FastAPI', 'Django', 'PostgreSQL', 'Go'],
   },
   {
     titulo: 'Agentes de IA',
     descripcion:
-      'Integración de modelos de lenguaje en flujos de operación reales, con acceso a herramientas y datos internos en lugar de demos aisladas.',
+      'Integro modelos de lenguaje en flujos de operación reales, con acceso a herramientas y datos internos, no en demos aisladas.',
     items: ['LLMs', 'Claude Code', 'Opencode', 'Automatización'],
   },
 ] as const;

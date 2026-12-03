@@ -13,19 +13,19 @@ export const perfil = {
 
   // Una línea. Es lo primero que lee un reclutador.
   claim:
-    'Escribo el código que configura, inventaría y monitorea miles de dispositivos de red sin que nadie toque una consola.',
+    'Desarrollo herramientas que configuran, inventarían y monitorizan miles de equipos de red, sin tener que entrar a cada uno por consola.',
 
   // Párrafo de presentación (sección «Sobre mí» y resumen del CV).
   presentacion: [
-    'Empecé configurando routers, switches y servidores a mano, uno por uno, levantando firewalls y OSPF en una operadora. Después de dos años haciendo eso identifiqué que gran parte del trabajo era repetitivo y aprendí a programar para automatizarlo.',
-    'Desde entonces me dedico a eso: construir las herramientas que hacen ese trabajo solas. Código que se conecta a más de diez mil dispositivos a la vez, saca la información que hace falta, la guarda en una base de datos consultable por API y deja la topología dibujada en el monitoreo sin intervención manual. Trabajo sobre todo con Python y Go, y últimamente en agentes de IA aplicados a operaciones de red.',
-    'No vengo de la universidad. Todo lo que sé lo aprendí resolviendo problemas de red reales, en producción, con equipos que no podían estar caídos.',
+    'Empecé en una operadora configurando a mano routers, switches y servidores, desplegando firewalls y OSPF equipo por equipo. Después de dos años me di cuenta de que gran parte de ese trabajo era repetitivo, así que aprendí a programar para automatizarlo.',
+    'Hoy me dedico a construir las herramientas que hacen ese trabajo por sí solas: software que se conecta a más de diez mil equipos a la vez, recoge la información necesaria, la guarda en una base de datos consultable por API y mantiene la topología actualizada en el sistema de monitorización. Trabajo sobre todo con Python y Go, y últimamente con agentes de IA aplicados a la operación de red.',
+    'No tengo formación universitaria. Todo lo que sé lo he aprendido resolviendo problemas reales en producción, con redes que no podían dejar de funcionar.',
   ],
 
   // Resumen del CV. Tiene que sostenerse solo, sin el contexto de la web.
   resumenCv: [
-    'Desarrollador de automatización de redes. Dos años configurando y administrando routers, switches, servidores, firewalls y OSPF sobre equipos Mikrotik, Cisco y Juniper, y dos años construyendo el software que hace ese trabajo automáticamente.',
-    'Especializado en herramientas de operación a gran escala: conexión concurrente por SSH a más de diez mil dispositivos, inventarios de red alimentados desde los propios equipos y expuestos por API, y generación automática de topología en el sistema de monitoreo. Trabajo sobre todo con Python y Go. Autodidacta: todo aprendido resolviendo problemas en producción.',
+    'Desarrollador de automatización de redes con cuatro años de experiencia: dos configurando y administrando routers, switches, servidores, firewalls y OSPF en equipos MikroTik, Cisco y Juniper, y dos desarrollando el software que automatiza ese trabajo.',
+    'Me especializo en herramientas de operación a gran escala: conexión concurrente por SSH a más de diez mil equipos, inventarios de red que se alimentan de los propios dispositivos y se consultan por API, y generación automática de topología en el sistema de monitorización. Trabajo principalmente con Python y Go. Autodidacta: he aprendido resolviendo problemas reales en producción.',
   ],
 
   // ── Datos personales ──────────────────────────────────────────
@@ -53,7 +53,7 @@ export const perfil = {
   sitio: 'https://eirikrrrr.github.io',
   cvPdf: '/cv-erick-graterol.pdf',
   descripcion:
-    'Erick Graterol, Network Automation & AI Engineer en Alicante. Automatizo infraestructura de red con Python y Go: SSH masivo, inventarios, APIs y monitoreo sobre Mikrotik, Cisco y Juniper.',
+    'Erick Graterol, Network Automation & AI Engineer en Valencia. Automatizo infraestructura de red con Python y Go: SSH a gran escala, inventarios, APIs y monitorización sobre MikroTik, Cisco y Juniper.',
 
   // Alimenta `knowsAbout` en el JSON-LD: le dice a Google de qué eres experto.
   temas: [
@@ -67,7 +67,7 @@ export const perfil = {
     'Zabbix',
     'OSPF',
     'Firewalls',
-    'Mikrotik',
+    'MikroTik',
     'Cisco',
     'Juniper',
     'APIs REST',

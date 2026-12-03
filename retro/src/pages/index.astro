@@ -1,0 +1,314 @@
+---
+import { Image } from 'astro:assets';
+import Retro from '../layouts/Retro.astro';
+import Ventana from '../components/Ventana.astro';
+import foto from '@/assets/profile-picture.jpg';
+import { perfil } from '@/data/perfil';
+import { experiencia, metricas } from '@/data/experiencia';
+import { proyectos, proyectosPersonales } from '@/data/proyectos';
+import { stack, especialidades } from '@/data/stack';
+import { perfiles, aficiones, introIntereses } from '@/data/intereses';
+import { juegos, portada, fichaSteam } from '@/data/steam';
+import { jsonLdInicio } from '@/lib/jsonld';
+
+// Igual que en el sitio principal: un perfil sin URL no se publica.
+// El cursor va pegado a la última palabra del nombre.
+const palabras = perfil.nombre.split(' ');
+const ultimaPalabra = palabras.pop();
+const inicioNombre = palabras.join(' ');
+
+const visibles = perfiles.filter((p) => p.url !== null || p.enlazable === false);
+---
+
+<Retro
+  titulo={`${perfil.nombre} — ${perfil.rol}`}
+  descripcion={perfil.descripcion}
+  jsonLd={jsonLdInicio()}
+>
+  <!-- Ficha principal -->
+  <section class="ventana" aria-labelledby="inicio-titulo">
+    <div class="ventana__barra">
+      <span class="ventana__titulo" aria-hidden="true">PERFIL.EXE</span>
+      <div class="ventana__botones" aria-hidden="true">
+        <span class="min"></span><span class="max"></span><span class="cerrar"></span>
+      </div>
+    </div>
+
+    <div class="ventana__cuerpo">
+      <div class="ficha">
+        <figure class="foto">
+          <div class="foto__marco">
+            <Image
+              src={foto}
+              alt={`Fotografía de ${perfil.nombre}`}
+              width={72}
+              height={72}
+              loading="eager"
+            />
+          </div>
+          <figcaption>FOTO.BMP</figcaption>
+        </figure>
+
+        <div>
+          <h1 id="inicio-titulo">{inicioNombre} <span class="sin-corte">{ultimaPalabra}<span class="cursor" aria-hidden="true"></span></span></h1>
+          <p class="rol">{perfil.rol} · {perfil.subtitulo}</p>
+          <p class="claim">{perfil.claim}</p>
+
+          <ul class="estado">
+            <li>{perfil.disponibilidad}</li>
+            <li>{perfil.ubicacion}</li>
+            <li>{perfil.modalidad}</li>
+          </ul>
+
+          <div class="acciones">
+            <a class="boton boton--primario" href={`mailto:${perfil.email}`}>Escríbeme</a>
+            <a class="boton" href="/cv">Ver currículum</a>
+            <a class="boton" href={perfil.cvPdf} download>CV en PDF</a>
+          </div>
+        </div>
+      </div>
+
+      <dl class="metricas">
+        {
+          metricas.map((m) => (
+            <div>
+              <dt>{m.etiqueta}</dt>
+              <dd>
+                <span class="cifra">{m.valor}</span>
+                <span class="unidad">{m.unidad}</span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Especialidades -->
+  <Ventana id="especialidades" titulo="LO QUE HAGO" comando="TYPE ESPECIAL.TXT">
+    <ul class="rejilla rejilla--3">
+      {
+        especialidades.map((e) => (
+          <li class="tarjeta">
+            <h3>{e.titulo}</h3>
+            <p>{e.descripcion}</p>
+            <ul class="etiquetas">
+              {e.items.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </Ventana>
+
+  <!-- Experiencia -->
+  <Ventana id="experiencia" titulo="EXPERIENCIA" comando="TYPE HISTORIAL.LOG">
+    <ol class="registro">
+      {
+        experiencia.map((p) => (
+          <li>
+            <span class="registro__fecha">{p.periodo}</span>
+            <h3>{p.cargo}</h3>
+            <p class="registro__empresa">
+              {p.empresa} · {p.ubicacion}
+            </p>
+            <p>{p.resumen}</p>
+            <ul class="lista">
+              {p.logros.map((l) => (
+                <li>{l}</li>
+              ))}
+            </ul>
+            <ul class="etiquetas" aria-label="Tecnologías">
+              {p.tecnologias.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </Ventana>
+
+  <!-- Proyectos -->
+  <Ventana
+    id="proyectos"
+    titulo="PROYECTOS DESTACADOS"
+    comando="DIR C:\PROYECTOS"
+    intro="Herramientas de operación de red que he desarrollado en el trabajo. Cada ficha explica el problema, la solución y el resultado."
+  >
+    <ul class="dir">
+      {
+        proyectos.map((p) => (
+          <li>
+            <a href={`/proyectos/${p.slug}`}>
+              <span class="dir__cifra">
+                {p.metrica.valor}
+                <small>{p.metrica.etiqueta}</small>
+              </span>
+              <span>
+                <span class="dir__titulo">{p.tituloCorto}</span>
+                <span class="dir__texto">{p.gancho}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="tenue nota">
+      {proyectos.length} archivo(s) · haz clic en uno para abrirlo
+    </p>
+  </Ventana>
+
+  <!-- Proyectos personales -->
+  <Ventana
+    id="personales"
+    titulo="PROYECTOS PERSONALES"
+    comando="DIR C:\PERSONAL"
+    intro="Lo que construyo en mi tiempo libre, sobre todo herramientas que me habría gustado tener."
+  >
+    <ul class="personales">
+      {
+        proyectosPersonales.map((p) => (
+          <li class="tarjeta">
+            <div class="personales__cabecera">
+              <h3>{p.nombre}</h3>
+              <span class="personales__estado">{p.estado}</span>
+            </div>
+            <p class="personales__resumen">{p.resumen}</p>
+            <p>{p.descripcion}</p>
+            <ul class="etiquetas" aria-label="Tecnologías">
+              {p.tecnologias.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+            <p class="personales__enlaces">
+              {p.enlaces.map((e) => (
+                <a href={e.url} target="_blank" rel="noopener">
+                  {e.texto} ↗
+                </a>
+              ))}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </Ventana>
+
+  <!-- Stack -->
+  <Ventana id="stack" titulo="STACK" comando="MEM /C">
+    <table class="tabla">
+      <caption class="sr-only">Stack técnico por categoría</caption>
+      <thead>
+        <tr>
+          <th scope="col">Categoría</th>
+          <th scope="col">Herramientas</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          stack.map((g) => (
+            <tr>
+              <th scope="row">{g.categoria}</th>
+              <td>{g.items.join(' · ')}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </Ventana>
+
+  <!-- Sobre mí -->
+  <Ventana id="sobre-mi" titulo="SOBRE MÍ" comando="TYPE LEEME.TXT">
+    {perfil.presentacion.map((p) => <p>{p}</p>)}
+    <hr />
+    <dl class="cv-datos">
+      <dt>Idiomas</dt>
+      <dd>{perfil.idiomas.map((i) => `${i.idioma} (${i.nivel})`).join(' · ')}</dd>
+      <dt>Nacionalidad</dt>
+      <dd>{perfil.nacionalidad}</dd>
+      <dt>Permiso</dt>
+      <dd>{perfil.permiso}</dd>
+    </dl>
+  </Ventana>
+
+  <!-- Perfiles -->
+  <Ventana id="perfiles" titulo="DÓNDE ENCONTRARME" comando="DIR ENLACES" intro={introIntereses}>
+    <p><strong>Aficiones:</strong> {aficiones.join(' · ')}</p>
+    <ul class="enlaces">
+      {
+        visibles.map((p) => (
+          <li>
+            {p.url ? (
+              <a href={p.url} rel="me noopener" target="_blank">
+                <span>{p.handle}</span>
+                <span class="red">{p.red} ↗</span>
+              </a>
+            ) : (
+              <span class="sin-enlace">
+                <span>{p.handle}</span>
+                <span class="red">{p.red}</span>
+              </span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </Ventana>
+
+  <!-- Contacto -->
+  <Ventana id="contacto" titulo="LIBRO DE VISITAS" comando="MAIL /NUEVO">
+    <p class="claim">
+      ¿Buscas a alguien que automatice vuestra red o mantenga vuestras automatizaciones?
+    </p>
+    <p>
+      Estoy buscando incorporarme a un equipo. Si encaja con lo que hago, en lugar de
+      firmar el libro de visitas, escríbeme: respondo a todos los correos.
+    </p>
+    <p><a href={`mailto:${perfil.email}`}>{perfil.email}</a></p>
+    <div class="acciones">
+      <a class="boton boton--primario" href={`mailto:${perfil.email}`}>Enviar un correo</a>
+      <a class="boton" href={perfil.cvPdf} download>Descargar CV en PDF</a>
+    </div>
+  </Ventana>
+
+  <!-- Spotify -->
+  <Ventana id="spotify" titulo="LO QUE ESCUCHO" comando="PLAY MIXTAPE.MID">
+    <iframe
+      class="spotify"
+      src="https://open.spotify.com/embed/playlist/0prHsISoDjDaUPbI50tjRa"
+      width="100%"
+      height="380"
+      loading="lazy"
+      allow="encrypted-media"
+      title="Playlist de Spotify"></iframe>
+  </Ventana>
+
+  <!-- Juegos -->
+  {
+    juegos.length > 0 && (
+      <Ventana id="juegos" titulo="A LO QUE JUEGO" comando="DIR C:\JUEGOS" intro="Los juegos a los que más horas he dedicado.">
+        <ul class="juegos">
+          {juegos.map((j) => (
+            <li>
+              <a href={fichaSteam(j.appid)} target="_blank" rel="noopener">
+                <img
+                  src={portada(j.appid)}
+                  alt={`Portada de ${j.nombre}`}
+                  width="600"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                />
+                <span>{j.nombre}</span>
+              </a>
+              {j.horas && <span class="tenue">{j.horas}</span>}
+            </li>
+          ))}
+        </ul>
+      </Ventana>
+    )
+  }
+</Retro>

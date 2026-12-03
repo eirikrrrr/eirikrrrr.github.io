@@ -10,7 +10,11 @@
     "check": "astro check",
     "pdf": "node scripts/generar-pdf.mjs",
     "imagenes": "node scripts/generar-imagenes.mjs",
-    "sitio": "npm run build && npm run pdf"
+    "sitio": "npm run build && npm run pdf",
+    "retro:dev": "astro dev --root retro",
+    "retro:build": "astro build --root retro",
+    "retro:preview": "astro preview --root retro",
+    "retro:check": "astro check --root retro"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
@@ -23,6 +27,8 @@
     "@astrojs/check": "^0.9.9",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/vt323": "^5.3.0",
     "playwright": "^1.62.0",
     "typescript": "^6.0.3"
   }

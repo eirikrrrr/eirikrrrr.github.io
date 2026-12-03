@@ -1,0 +1,33 @@
+---
+/**
+ * Ventana de interfaz antigua: barra de título rayada, botones decorativos
+ * y cuerpo. El título es un h2 real, así que la estructura de la página se
+ * lee bien con lector de pantalla.
+ */
+interface Props {
+  id?: string;
+  titulo: string;
+  /** Línea de "prompt" sobre el contenido, p. ej. `DIR PROYECTOS`. */
+  comando?: string;
+  intro?: string;
+  nivel?: 'h1' | 'h2';
+}
+
+const { id, titulo, comando, intro, nivel = 'h2' } = Astro.props;
+const Titulo = nivel;
+const idTitulo = id ? `${id}-titulo` : undefined;
+---
+
+<section id={id} class="ventana" aria-labelledby={idTitulo}>
+  <div class="ventana__barra">
+    <Titulo id={idTitulo} class="ventana__titulo">{titulo}</Titulo>
+    <div class="ventana__botones" aria-hidden="true">
+      <span class="min"></span><span class="max"></span><span class="cerrar"></span>
+    </div>
+  </div>
+  <div class="ventana__cuerpo">
+    {comando && <p class="prompt" aria-hidden="true">C:\&gt; <b>{comando}</b></p>}
+    {intro && <p class="ventana__intro">{intro}</p>}
+    <slot />
+  </div>
+</section>
