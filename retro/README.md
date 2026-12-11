@@ -14,6 +14,10 @@ lo mismo que en el sitio principal.
 | `npm run retro:dev` | Servidor de desarrollo en `localhost:4322` |
 | `npm run retro:check` | Comprobación de tipos y plantillas |
 
+El blog (`/blog`) solo existe aquí. Las entradas están en
+`../src/content/blog/*.md` y la colección se define en `src/content.config.ts`
+(ver el README principal).
+
 Notas:
 
 - `astro dev --host <IP concreta>` falla en Astro 7 (`resolvedUrls.local`

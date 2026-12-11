@@ -12,9 +12,18 @@ interface Props {
   indexable?: boolean;
   /** Ruta del menú que se marca como página actual (p. ej. '/cv'). */
   actual?: string;
+  /** `og:type`: `article` en las entradas del blog. */
+  tipo?: 'profile' | 'article';
 }
 
-const { titulo, descripcion, jsonLd, indexable = true, actual = '/' } = Astro.props;
+const {
+  titulo,
+  descripcion,
+  jsonLd,
+  indexable = true,
+  actual = '/',
+  tipo = 'profile',
+} = Astro.props;
 
 // Con `build.format: 'file'` el pathname en build es "/cv.html": el canonical
 // tiene que ser la URL pública limpia.
@@ -26,7 +35,14 @@ const ruta =
 const canonical = new URL(ruta, Astro.site).href;
 const ogImage = new URL('/og-image.png', Astro.site).href;
 
-const menu = [{ href: '/', texto: 'Inicio' }, ...navegacion];
+// El blog solo existe en la variante retro, así que se añade aquí y no en
+// `navegacion` (que también usa el diseño anterior). Va justo antes del CV.
+const menu = [
+  { href: '/', texto: 'Inicio' },
+  ...navegacion.slice(0, -1),
+  { href: '/blog', texto: 'Blog' },
+  ...navegacion.slice(-1),
+];
 const anio = new Date().getFullYear();
 const actualizado = new Date().toISOString().slice(0, 10);
 ---
@@ -45,8 +61,14 @@ const actualizado = new Date().toISOString().slice(0, 10);
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`Blog — ${perfil.nombre}`}
+      href="/blog/rss.xml"
+    />
 
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content={tipo} />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:site_name" content={perfil.nombre} />
     <meta property="og:title" content={titulo} />

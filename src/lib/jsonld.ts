@@ -137,3 +137,45 @@ export function jsonLdCv() {
     ],
   };
 }
+
+/** Entrada del blog (variante retro): BlogPosting atribuido a la persona + migas. */
+export function jsonLdPost(post: {
+  slug: string;
+  titulo: string;
+  descripcion: string;
+  fecha: Date;
+  actualizado?: Date;
+  etiquetas: string[];
+}) {
+  const url = `${perfil.sitio}/blog/${post.slug}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      persona,
+      {
+        '@type': 'BlogPosting',
+        '@id': `${url}#entrada`,
+        headline: post.titulo,
+        description: post.descripcion,
+        url,
+        mainEntityOfPage: url,
+        datePublished: post.fecha.toISOString(),
+        dateModified: (post.actualizado ?? post.fecha).toISOString(),
+        inLanguage: 'es-ES',
+        author: { '@id': PERSONA_ID },
+        publisher: { '@id': PERSONA_ID },
+        keywords: post.etiquetas.join(', '),
+        isPartOf: { '@id': SITIO_ID },
+        image: `${perfil.sitio}/og-image.png`,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${perfil.sitio}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${perfil.sitio}/blog` },
+          { '@type': 'ListItem', position: 3, name: post.titulo },
+        ],
+      },
+    ],
+  };
+}

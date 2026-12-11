@@ -1,0 +1,46 @@
+---
+import Retro from '../../layouts/Retro.astro';
+import Ventana from '../../components/Ventana.astro';
+import { perfil } from '@/data/perfil';
+import { obtenerPosts, fechaIso, fechaLarga } from '../../lib/blog';
+
+const posts = await obtenerPosts();
+const descripcion = `Notas de ${perfil.nombreCorto} sobre automatización de redes, IA y las herramientas que construyo.`;
+---
+
+<Retro titulo={`Blog — ${perfil.nombreCorto}`} descripcion={descripcion} actual="/blog">
+  <nav class="migas" aria-label="Migas de pan">
+    C:\&gt; <a href="/">INICIO</a> \ <span>BLOG</span>
+  </nav>
+
+  <Ventana id="blog" titulo="BLOG" nivel="h1" comando="DIR C:\BLOG /O-D" intro={descripcion}>
+    {
+      posts.length > 0 ? (
+        <ul class="dir">
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}`}>
+                <span class="dir__cifra">
+                  <time datetime={fechaIso(post.data.fecha)}>{fechaIso(post.data.fecha)}</time>
+                  <small>{fechaLarga(post.data.fecha)}</small>
+                </span>
+                <span>
+                  <span class="dir__titulo">
+                    {post.data.titulo}
+                    {post.data.borrador && ' [BORRADOR]'}
+                  </span>
+                  <span class="dir__texto">{post.data.descripcion}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="claim">Todavía no hay entradas. Vuelve pronto.</p>
+      )
+    }
+    <p class="tenue nota">
+      {posts.length} archivo(s) · <a href="/blog/rss.xml">Suscríbete por RSS</a>
+    </p>
+  </Ventana>
+</Retro>

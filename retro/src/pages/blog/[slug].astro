@@ -1,0 +1,104 @@
+---
+import { render } from 'astro:content';
+import Retro from '../../layouts/Retro.astro';
+import Ventana from '../../components/Ventana.astro';
+import { perfil } from '@/data/perfil';
+import { jsonLdPost } from '@/lib/jsonld';
+import {
+  obtenerPosts,
+  fechaIso,
+  fechaLarga,
+  minutosLectura,
+  nombreArchivo,
+  type Post,
+} from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await obtenerPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    // `posts` va del más nuevo al más viejo.
+    props: { post, anterior: posts[i + 1], siguiente: posts[i - 1] },
+  }));
+}
+
+interface Props {
+  post: Post;
+  anterior?: Post;
+  siguiente?: Post;
+}
+
+const { post, anterior, siguiente } = Astro.props;
+const { Content } = await render(post);
+const archivo = nombreArchivo(post.id);
+const { titulo, descripcion, fecha, actualizado, etiquetas, borrador } = post.data;
+---
+
+<Retro
+  titulo={`${titulo} — ${perfil.nombreCorto}`}
+  descripcion={descripcion}
+  jsonLd={jsonLdPost({ slug: post.id, titulo, descripcion, fecha, actualizado, etiquetas })}
+  indexable={!borrador}
+  actual="/blog"
+  tipo="article"
+>
+  <nav class="migas" aria-label="Migas de pan">
+    C:\&gt; <a href="/">INICIO</a> \ <a href="/blog">BLOG</a> \ <span>{archivo}</span>
+  </nav>
+
+  <Ventana id="post" titulo={titulo} nivel="h1" comando={`TYPE ${archivo}`}>
+    <p class="post__meta tenue">
+      <time datetime={fechaIso(fecha)}>{fechaLarga(fecha)}</time>
+      {
+        actualizado && (
+          <>
+            {' · actualizado el '}
+            <time datetime={fechaIso(actualizado)}>{fechaLarga(actualizado)}</time>
+          </>
+        )
+      }
+      {` · ${minutosLectura(post.body)} min de lectura`}
+      {borrador && ' · BORRADOR (no se publica)'}
+    </p>
+    {
+      etiquetas.length > 0 && (
+        <ul class="etiquetas" aria-label="Etiquetas">
+          {etiquetas.map((e) => <li>{e}</li>)}
+        </ul>
+      )
+    }
+    <hr />
+
+    <article class="post">
+      <Content />
+    </article>
+  </Ventana>
+
+  <section class="ventana" aria-label="Más entradas">
+    <div class="ventana__cuerpo siguiente">
+      <p>
+        {
+          siguiente ? (
+            <>
+              <span class="tenue">Entrada más reciente:</span><br />
+              <a href={`/blog/${siguiente.id}`}>{siguiente.data.titulo}</a>
+            </>
+          ) : anterior ? (
+            <>
+              <span class="tenue">Entrada anterior:</span><br />
+              <a href={`/blog/${anterior.id}`}>{anterior.data.titulo}</a>
+            </>
+          ) : (
+            <span class="tenue">Fin del directorio.</span>
+          )
+        }
+      </p>
+      <div class="acciones">
+        <a class="boton" href="/blog">← Todas las entradas</a>
+        <a class="boton boton--primario" href={`mailto:${perfil.email}?subject=${encodeURIComponent(titulo)}`}>
+          Comentar por correo
+        </a>
+      </div>
+    </div>
+  </section>
+</Retro>

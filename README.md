@@ -18,6 +18,27 @@ puede compilar con `npm run build`. Ver [`retro/README.md`](retro/README.md).
 | `npm run retro:preview` | Sirve `dist-retro/` en local |
 | `npm run retro:check` | Comprobación de tipos y plantillas |
 
+## Blog
+
+Solo existe en la variante retro: `/blog` (listado), `/blog/<slug>` y el feed
+`/blog/rss.xml`. Cada entrada es un archivo Markdown en `src/content/blog/`; el
+nombre del archivo es la URL (`mi-post.md` → `/blog/mi-post`).
+
+```markdown
+---
+titulo: Título de la entrada
+descripcion: Resumen de una o dos frases (listado, SEO y RSS).
+fecha: 2026-12-11
+actualizado: 2026-12-20   # opcional
+etiquetas: [redes, python] # opcional
+borrador: true            # opcional: se ve en retro:dev, no se publica
+---
+
+Texto en Markdown…
+```
+
+Para publicar: quita `borrador: true` (o ponlo a `false`) y haz push a `main`.
+
 ## Stack
 
 - **[Astro 7](https://astro.build)** — sitio estático, cero JavaScript en el cliente.

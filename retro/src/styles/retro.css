@@ -860,44 +860,6 @@ img {
   color: inherit;
 }
 
-/* ── Juegos y Spotify ────────────────────────────────────────── */
-.juegos {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-}
-
-.juegos li {
-  width: 9.5rem;
-}
-
-.juegos img {
-  display: block;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  border: 2px solid;
-  border-color: var(--shadow) var(--hi) var(--hi) var(--shadow);
-  outline: 1px solid var(--face);
-}
-
-.juegos a {
-  display: block;
-  font-size: 0.9rem;
-}
-
-.juegos span {
-  display: block;
-  margin-top: 0.4rem;
-}
-
-.spotify {
-  display: block;
-  width: 100%;
-  border: 2px solid;
-  border-color: var(--shadow) var(--hi) var(--hi) var(--shadow);
-}
-
 /* ── Proyecto ────────────────────────────────────────────────── */
 .migas {
   font-size: 0.9rem;
@@ -936,6 +898,99 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+
+/* ── Blog ────────────────────────────────────────────────────── */
+.post__meta {
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Texto escrito en Markdown: solo etiquetas HTML, sin clases. */
+.post {
+  max-width: 72ch;
+}
+
+.post h2 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 2rem;
+}
+
+.post h3 {
+  margin: 1.75rem 0 0.5rem;
+}
+
+.post ul,
+.post ol {
+  margin: 0 0 1rem;
+  padding-left: 1.75rem;
+}
+
+.post ul {
+  list-style: square;
+}
+
+.post li + li {
+  margin-top: 0.3rem;
+}
+
+.post blockquote {
+  margin: 1.25rem 0;
+  padding: 0.5rem 1rem;
+  border-left: 4px solid var(--navy);
+  background: var(--face-soft);
+}
+
+.post code {
+  font-family: inherit;
+  font-size: 0.95em;
+  background: var(--face-soft);
+  padding: 0.05em 0.3em;
+  border: 1px solid var(--face);
+}
+
+/* Bloques de código como una consola hundida. */
+.post pre {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  border: 2px solid;
+  border-color: var(--shadow) var(--hi) var(--hi) var(--shadow);
+  outline: 1px solid var(--face);
+}
+
+.post pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+.post img {
+  height: auto;
+  border: 2px solid;
+  border-color: var(--shadow) var(--hi) var(--hi) var(--shadow);
+}
+
+.post table {
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.post th,
+.post td {
+  border: 1px solid var(--shadow);
+  padding: 0.35rem 0.75rem;
+  text-align: left;
+}
+
+.post thead th {
+  background: var(--face);
 }
 
 /* ── CV y datos ──────────────────────────────────────────────── */

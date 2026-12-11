@@ -19,6 +19,10 @@ export default defineConfig({
   outDir: '../dist-retro',
   server: { port: 4322 },
   integrations: [sitemap()],
+  markdown: {
+    // Tema claro: los bloques de código del blog van sobre fondo blanco.
+    shikiConfig: { theme: 'github-light', wrap: false },
+  },
   build: {
     format: 'file',
     inlineStylesheets: 'always',
