@@ -18,7 +18,7 @@ borrador: false
 - **Disponible:** 🟢
 - **Ubicación:** Valencia, España 🇪🇸
 - **Modalidad:** presencial, remoto o híbrido
-- **Puesto:** programador / desarrollo de software
+- **Puesto Actual Trabajando:** programador / desarrollo de software
 
 **Dónde encontrarme:**
 [GitHub](https://github.com/eirikrrrr) ·
