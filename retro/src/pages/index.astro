@@ -8,7 +8,6 @@ import { experiencia, metricas } from '@/data/experiencia';
 import { proyectos, proyectosPersonales } from '@/data/proyectos';
 import { stack, especialidades } from '@/data/stack';
 import { perfiles, aficiones, introIntereses } from '@/data/intereses';
-import { juegos, portada, fichaSteam } from '@/data/steam';
 import { jsonLdInicio } from '@/lib/jsonld';
 
 // Igual que en el sitio principal: un perfil sin URL no se publica.
@@ -256,59 +255,4 @@ const visibles = perfiles.filter((p) => p.url !== null || p.enlazable === false)
       }
     </ul>
   </Ventana>
-
-  <!-- Contacto -->
-  <Ventana id="contacto" titulo="LIBRO DE VISITAS" comando="MAIL /NUEVO">
-    <p class="claim">
-      ¿Buscas a alguien que automatice vuestra red o mantenga vuestras automatizaciones?
-    </p>
-    <p>
-      Estoy buscando incorporarme a un equipo. Si encaja con lo que hago, en lugar de
-      firmar el libro de visitas, escríbeme: respondo a todos los correos.
-    </p>
-    <p><a href={`mailto:${perfil.email}`}>{perfil.email}</a></p>
-    <div class="acciones">
-      <a class="boton boton--primario" href={`mailto:${perfil.email}`}>Enviar un correo</a>
-      <a class="boton" href={perfil.cvPdf} download>Descargar CV en PDF</a>
-    </div>
-  </Ventana>
-
-  <!-- Spotify -->
-  <Ventana id="spotify" titulo="LO QUE ESCUCHO" comando="PLAY MIXTAPE.MID">
-    <iframe
-      class="spotify"
-      src="https://open.spotify.com/embed/playlist/0prHsISoDjDaUPbI50tjRa"
-      width="100%"
-      height="380"
-      loading="lazy"
-      allow="encrypted-media"
-      title="Playlist de Spotify"></iframe>
-  </Ventana>
-
-  <!-- Juegos -->
-  {
-    juegos.length > 0 && (
-      <Ventana id="juegos" titulo="A LO QUE JUEGO" comando="DIR C:\JUEGOS" intro="Los juegos a los que más horas he dedicado.">
-        <ul class="juegos">
-          {juegos.map((j) => (
-            <li>
-              <a href={fichaSteam(j.appid)} target="_blank" rel="noopener">
-                <img
-                  src={portada(j.appid)}
-                  alt={`Portada de ${j.nombre}`}
-                  width="600"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  referrerpolicy="no-referrer"
-                />
-                <span>{j.nombre}</span>
-              </a>
-              {j.horas && <span class="tenue">{j.horas}</span>}
-            </li>
-          ))}
-        </ul>
-      </Ventana>
-    )
-  }
 </Retro>
