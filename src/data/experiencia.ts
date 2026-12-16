@@ -78,3 +78,76 @@ export const metricas = [
   { valor: '+10K', unidad: 'equipos', etiqueta: 'gestionados desde código' },
   { valor: '+10', unidad: 'servicios', etiqueta: 'en producción' },
 ] as const;
+
+// ── Variante en inglés ────────────────────────────────────────────
+import type { Locale } from '@/i18n';
+
+export const experienciaEn: Puesto[] = [
+  {
+    cargo: 'Internal Automation Developer',
+    empresa: 'Somos Networking S.A',
+    ubicacion: 'Colombia · Remote',
+    periodo: '2025 — Present',
+    desde: '2025-01',
+    hasta: null,
+    resumen:
+      'I build the internal tools that automate the work the network team used to do by hand.',
+    logros: [
+      'Built a concurrent connection engine able to operate over more than 10,000 network devices via SSH in a single run.',
+      'Designed and implemented the network inventory database and API, turning scattered information into a single queryable source of truth.',
+      'Automated topology-map generation in Zabbix, eliminating manual drawing on the canvas.',
+      'Wrote mass-configuration scripts that apply the same change reproducibly across entire fleets of equipment.',
+    ],
+    tecnologias: ['Python', 'SSH', 'FastAPI', 'PostgreSQL', 'Zabbix', 'Go'],
+  },
+  {
+    cargo: 'Freelance Developer',
+    empresa: 'Independent clients',
+    ubicacion: 'Colombia · Remote',
+    periodo: '2024 — 2025 · 1 year',
+    desde: '2024-01',
+    hasta: '2025-01',
+    resumen:
+      'I built internal tools, bots and backend services for clients in the telecom and networking sector.',
+    logros: [
+      'Built custom APIs and data services, from database modeling to deployment.',
+      "Developed Slack and Discord bots connected to clients' internal systems.",
+      'Automated operational tasks that were previously done device by device.',
+      'Direct client contact: requirements gathering, delivery and iteration with no middlemen.',
+    ],
+    tecnologias: ['Python', 'FastAPI', 'PostgreSQL', 'Go', 'Slack API', 'Discord API'],
+  },
+  {
+    cargo: 'Network Device Configurator',
+    empresa: 'Somos Networking S.A',
+    ubicacion: 'On-site',
+    periodo: '2022 — 2024 · 2 years',
+    desde: '2022-01',
+    hasta: '2024-01',
+    resumen:
+      'I configured and managed network infrastructure: routers, switches, servers and customer equipment.',
+    logros: [
+      'Configuration and commissioning of routers, switches, servers and workstations on MikroTik, Cisco and Juniper equipment.',
+      'Implemented and maintained firewall services and dynamic routing with OSPF.',
+      'Administration and troubleshooting of network devices in production.',
+      'This stage shaped the judgment I bring to automation today: I know exactly what hurts, because I did it by hand.',
+    ],
+    tecnologias: ['MikroTik', 'Cisco', 'Juniper', 'OSPF', 'Firewalls', 'Servers'],
+  },
+];
+
+export const metricasEn = [
+  { valor: '2', unidad: 'years', etiqueta: 'building network automation' },
+  { valor: '+10K', unidad: 'devices', etiqueta: 'managed from code' },
+  { valor: '+10', unidad: 'services', etiqueta: 'in production' },
+] as const;
+
+/** Trayectoria en el idioma dado. */
+export function getExperiencia(locale: Locale): Puesto[] {
+  return locale === 'en' ? experienciaEn : experiencia;
+}
+
+/** Métricas del hero en el idioma dado. */
+export function getMetricas(locale: Locale) {
+  return locale === 'en' ? metricasEn : metricas;
+}

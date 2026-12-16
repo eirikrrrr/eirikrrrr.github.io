@@ -4,6 +4,10 @@
  * el CV y los datos estructurados JSON-LD.
  */
 
+import type { Locale } from '@/i18n';
+import { localizePath } from '@/i18n';
+import { ui } from '@/i18n/ui';
+
 export const perfil = {
   nombre: 'Erick Alejandro Graterol',
   nombreCorto: 'Erick Graterol',
@@ -83,3 +87,70 @@ export const navegacion = [
   { href: '/#perfiles', texto: 'Perfiles' },
   { href: '/cv', texto: 'CV' },
 ] as const;
+
+// ─────────────────────────────────────────────────────────────────
+// Variante en inglés. Solo sobrescribe los campos con prosa; los datos
+// estructurales (email, enlaces, fechas, números, PDF base) se heredan de
+// `perfil` por spread. El PDF apunta a la versión en inglés del CV.
+// ─────────────────────────────────────────────────────────────────
+export const perfilEn = {
+  ...perfil,
+  subtitulo: 'Network automation · Python · Go · APIs',
+  claim:
+    'I build tools that configure, inventory and monitor thousands of network devices, without logging into each one by console.',
+  presentacion: [
+    'I started at a telecom operator configuring routers, switches and servers by hand, deploying firewalls and OSPF device by device. After two years I realised that much of that work was repetitive, so I learned to program in order to automate it.',
+    'Today I build the tools that do that work on their own: software that connects to more than ten thousand devices at once, collects the information it needs, stores it in a database queryable through an API, and keeps the topology up to date in the monitoring system. I work mainly with Python and Go, and lately with AI agents applied to network operations.',
+    "I don't have a university degree. Everything I know I've learned by solving real problems in production, on networks that couldn't afford to go down.",
+  ],
+  resumenCv: [
+    'Network automation developer with two years of experience configuring and managing routers, switches, servers, firewalls and OSPF on MikroTik, Cisco and Juniper equipment, plus another two years building the software that automates that work.',
+    "Specialised in large-scale operations tooling: concurrent SSH to more than ten thousand devices, network inventories fed directly from the devices themselves and exposed through an API, and automatic topology generation in the monitoring system. I work mainly with Python and Go. Self-taught: I've learned everything by solving problems in production.",
+  ],
+  nacionalidad: 'Venezuelan',
+  permiso: 'Residence and work permit in Spain (TIE/NIE)',
+  disponibilidad: 'Available to start',
+  modalidad: 'Remote or hybrid',
+  idiomas: [
+    { idioma: 'Spanish', nivel: 'Native' },
+    { idioma: 'English', nivel: 'B1 — intermediate' },
+  ],
+  cvPdf: '/cv-erick-graterol-en.pdf',
+  descripcion:
+    'Erick Graterol, Network Automation & AI Engineer in Valencia. I automate network infrastructure with Python and Go: large-scale SSH, inventories, APIs and monitoring over MikroTik, Cisco and Juniper.',
+  temas: [
+    'Network automation',
+    'Python',
+    'Go',
+    'SSH',
+    'FastAPI',
+    'Django',
+    'PostgreSQL',
+    'Zabbix',
+    'OSPF',
+    'Firewalls',
+    'MikroTik',
+    'Cisco',
+    'Juniper',
+    'REST APIs',
+    'AI agents',
+  ],
+};
+
+/** Datos de perfil para el idioma dado. */
+export function getPerfil(locale: Locale) {
+  return locale === 'en' ? perfilEn : perfil;
+}
+
+/** Navegación con rutas prefijadas y etiquetas en el idioma dado. */
+export function getNavegacion(locale: Locale) {
+  const t = ui[locale].nav;
+  return [
+    { href: localizePath('/#experiencia', locale), texto: t.experiencia },
+    { href: localizePath('/#proyectos', locale), texto: t.proyectos },
+    { href: localizePath('/#stack', locale), texto: t.stack },
+    { href: localizePath('/#sobre-mi', locale), texto: t.sobreMi },
+    { href: localizePath('/#perfiles', locale), texto: t.perfiles },
+    { href: localizePath('/cv', locale), texto: t.cv },
+  ];
+}

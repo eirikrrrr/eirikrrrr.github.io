@@ -1,9 +1,15 @@
 ---
 import Section from './Section.astro';
-import { perfil } from '@/data/perfil';
+import { getPerfil } from '@/data/perfil';
+import { toLocale } from '@/i18n';
+import { ui } from '@/i18n/ui';
+
+const locale = toLocale(Astro.currentLocale);
+const t = ui[locale].sobreMi;
+const perfil = getPerfil(locale);
 ---
 
-<Section id="sobre-mi" etiqueta="Sobre mí" titulo="Cómo llegué hasta aquí" fondo>
+<Section id="sobre-mi" etiqueta={t.eyebrow} titulo={t.titulo} fondo>
   <div class="grid gap-12 lg:grid-cols-[1fr_auto]">
     <div class="max-w-2xl space-y-5 text-lg text-body">
       {perfil.presentacion.map((parrafo) => <p>{parrafo}</p>)}
@@ -11,24 +17,24 @@ import { perfil } from '@/data/perfil';
 
     <dl class="space-y-6 lg:w-60">
       <div>
-        <dt class="font-mono text-xs uppercase tracking-[0.14em] text-accent">Edad</dt>
-        <dd class="mt-3 text-body">{perfil.edad} años</dd>
+        <dt class="font-mono text-xs uppercase tracking-[0.14em] text-accent">{t.edad}</dt>
+        <dd class="mt-3 text-body">{perfil.edad} {t.anios}</dd>
       </div>
 
       <div>
-        <dt class="font-mono text-xs uppercase tracking-[0.14em] text-accent">Nacionalidad</dt>
+        <dt class="font-mono text-xs uppercase tracking-[0.14em] text-accent">{t.nacionalidad}</dt>
         <dd class="mt-3 text-body">{perfil.nacionalidad}</dd>
       </div>
 
       <div>
         <dt class="font-mono text-xs uppercase tracking-[0.14em] text-accent">
-          Situación laboral
+          {t.situacion}
         </dt>
         <dd class="mt-3 text-body">{perfil.permiso}</dd>
       </div>
 
       <div>
-        <dt class="font-mono text-xs uppercase tracking-[0.14em] text-accent">Idiomas</dt>
+        <dt class="font-mono text-xs uppercase tracking-[0.14em] text-accent">{t.idiomas}</dt>
         <dd class="mt-3 space-y-1">
           {
             perfil.idiomas.map((i) => (
@@ -41,12 +47,12 @@ import { perfil } from '@/data/perfil';
       </div>
 
       <div>
-        <dt class="font-mono text-xs uppercase tracking-[0.14em] text-accent">Ubicación</dt>
+        <dt class="font-mono text-xs uppercase tracking-[0.14em] text-accent">{t.ubicacion}</dt>
         <dd class="mt-3 text-body">{perfil.ubicacion}</dd>
       </div>
 
       <div>
-        <dt class="font-mono text-xs uppercase tracking-[0.14em] text-accent">Modalidad</dt>
+        <dt class="font-mono text-xs uppercase tracking-[0.14em] text-accent">{t.modalidad}</dt>
         <dd class="mt-3 text-body">{perfil.modalidad}</dd>
       </div>
     </dl>

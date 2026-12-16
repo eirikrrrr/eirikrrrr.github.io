@@ -13,6 +13,9 @@ import { chromium } from 'playwright';
 
 const DIST = 'dist';
 const PUERTO = 8099;
+// Solo el CV en español sale del sitio. El PDF en inglés lo mantiene Erick
+// como archivo propio (diseño de dos columnas) en public/cv-erick-graterol-en.pdf,
+// así que este script no debe regenerarlo ni pisarlo.
 const SALIDA = 'dist/cv-erick-graterol.pdf';
 
 const TIPOS = {

@@ -1,6 +1,8 @@
 ---
 import '@/styles/global.css';
 import { perfil } from '@/data/perfil';
+import { toLocale, basePath, localizePath, type Locale } from '@/i18n';
+import { ui } from '@/i18n/ui';
 
 interface Props {
   titulo: string;
@@ -14,25 +16,33 @@ interface Props {
 
 const { titulo, descripcion, jsonLd, indexable = true, clase = '' } = Astro.props;
 
+const locale = toLocale(Astro.currentLocale);
+const t = ui[locale];
+
 // Con `build.format: 'file'` el pathname en build es "/cv.html" o
-// "/index.html". El canonical tiene que ser la URL pública limpia.
-const ruta =
-  Astro.url.pathname
-    .replace(/index\.html$/, '')
-    .replace(/\.html$/, '')
-    .replace(/\/$/, '') || '/';
-const canonical = new URL(ruta, Astro.site).href;
+// "/index.html", y en inglés lleva el prefijo "/en". `basePath` lo
+// normaliza a la ruta base (forma española, sin prefijo ni `.html`); a
+// partir de ella se construyen el canonical de la página y los alternos.
+const base = basePath(Astro.url.pathname);
+const urlEs = new URL(localizePath(base, 'es'), Astro.site).href;
+const urlEn = new URL(localizePath(base, 'en'), Astro.site).href;
+const canonical = locale === 'en' ? urlEn : urlEs;
+
+const ogLocale: Record<Locale, string> = { es: 'es_ES', en: 'en_US' };
 const ogImage = new URL('/og-image.png', Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="es" class="scheme-dark">
+<html lang={locale} class="scheme-dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es" href={urlEs} />
+    <link rel="alternate" hreflang="en" href={urlEn} />
+    <link rel="alternate" hreflang="x-default" href={urlEs} />
     {!indexable && <meta name="robots" content="noindex, follow" />}
     <meta name="author" content={perfil.nombre} />
     <meta name="generator" content={Astro.generator} />
@@ -54,7 +64,7 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
 
     <!-- Open Graph -->
     <meta property="og:type" content="profile" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={ogLocale[locale]} />
     <meta property="og:site_name" content={perfil.nombre} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
@@ -88,7 +98,7 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
       href="#contenido"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:font-medium focus:text-void"
     >
-      Saltar al contenido
+      {t.skip}
     </a>
     <slot />
   </body>

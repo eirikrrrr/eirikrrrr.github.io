@@ -1,0 +1,29 @@
+---
+import Retro from '../../layouts/Retro.astro';
+import Ventana from '../../components/Ventana.astro';
+import { getPerfil } from '@/data/perfil';
+import { toLocale, localizePath } from '@/i18n';
+import { uiRetro } from '@/i18n/ui-retro';
+
+const locale = toLocale(Astro.currentLocale);
+const t = uiRetro[locale].e404;
+const perfil = getPerfil(locale);
+---
+
+<Retro
+  titulo={`${t.metaTitulo} — ${perfil.nombreCorto}`}
+  descripcion={t.metaDesc}
+  indexable={false}
+>
+  <Ventana id="error" titulo="ERROR 404" nivel="h1" comando={t.cmd}>
+    <p class="claim">{t.claim}</p>
+    <p>
+      {t.cuerpo}
+    </p>
+    <p class="tenue">{t.prompt}</p>
+    <div class="acciones">
+      <a class="boton boton--primario" href={localizePath('/', locale)}>{t.inicio}</a>
+      <a class="boton" href={localizePath('/cv', locale)}>{t.cv}</a>
+    </div>
+  </Ventana>
+</Retro>

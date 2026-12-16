@@ -4,11 +4,20 @@ import Base from '@/layouts/Base.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import foto from '@/assets/profile-picture.jpg';
-import { perfil } from '@/data/perfil';
-import { experiencia } from '@/data/experiencia';
-import { proyectos } from '@/data/proyectos';
-import { stack } from '@/data/stack';
+import { getPerfil } from '@/data/perfil';
+import { getExperiencia } from '@/data/experiencia';
+import { getProyectos } from '@/data/proyectos';
+import { getStack } from '@/data/stack';
 import { jsonLdCv } from '@/lib/jsonld';
+import { toLocale } from '@/i18n';
+import { ui } from '@/i18n/ui';
+
+const locale = toLocale(Astro.currentLocale);
+const t = ui[locale].cv;
+const perfil = getPerfil(locale);
+const experiencia = getExperiencia(locale);
+const proyectos = getProyectos(locale);
+const stack = getStack(locale);
 
 // Enlaces de contacto sin el esquema, que ocupa espacio y no aporta en papel.
 const contacto = [
@@ -20,9 +29,9 @@ const contacto = [
 ---
 
 <Base
-  titulo={`Currículum — ${perfil.nombre}, ${perfil.rol}`}
-  descripcion={`Currículum de ${perfil.nombre}, ${perfil.rol}: cinco años entre operación de red y desarrollo de automatización con Python y Go.`}
-  jsonLd={jsonLdCv()}
+  titulo={t.titulo(perfil.nombre, perfil.rol)}
+  descripcion={t.descripcion(perfil.nombre, perfil.rol)}
+  jsonLd={jsonLdCv(locale)}
 >
   <Header />
 
@@ -31,14 +40,14 @@ const contacto = [
     <div class="border-b border-line bg-surface py-6 print-hidden">
       <div class="container-page flex flex-wrap items-center justify-between gap-4">
         <p class="text-sm text-muted">
-          Esta página es el currículum. También puedes descargarlo en PDF.
+          {t.barra}
         </p>
         <a
           href={perfil.cvPdf}
           download
           class="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-void transition-colors hover:bg-accent-soft"
         >
-          Descargar PDF
+          {t.descargar}
         </a>
       </div>
     </div>
@@ -71,7 +80,7 @@ const contacto = [
 
         <Image
           src={foto}
-          alt={`Fotografía de ${perfil.nombre}`}
+          alt={`${perfil.nombre}`}
           width={104}
           height={104}
           densities={[1, 2]}
@@ -84,7 +93,7 @@ const contacto = [
         <h2
           class="border-b border-line pb-2 font-mono text-xs uppercase tracking-[0.14em] text-accent print:border-neutral-300 print:text-black"
         >
-          Perfil
+          {t.perfil}
         </h2>
         {
           perfil.resumenCv.map((parrafo) => (
@@ -98,7 +107,7 @@ const contacto = [
         <h2
           class="border-b border-line pb-2 font-mono text-xs uppercase tracking-[0.14em] text-accent print:border-neutral-300 print:text-black"
         >
-          Experiencia
+          {t.experiencia}
         </h2>
 
         <div class="mt-6 space-y-8 print:mt-3 print:space-y-4">
@@ -141,7 +150,7 @@ const contacto = [
         <h2
           class="border-b border-line pb-2 font-mono text-xs uppercase tracking-[0.14em] text-accent print:border-neutral-300 print:text-black"
         >
-          Proyectos destacados
+          {t.proyectos}
         </h2>
 
         <div class="mt-6 space-y-6 print:mt-3 print:space-y-3">
@@ -164,7 +173,7 @@ const contacto = [
         <h2
           class="border-b border-line pb-2 font-mono text-xs uppercase tracking-[0.14em] text-accent print:border-neutral-300 print:text-black"
         >
-          Stack técnico
+          {t.stack}
         </h2>
         <dl class="mt-4 space-y-2 print:mt-2 print:space-y-1">
           {
@@ -185,19 +194,19 @@ const contacto = [
         <h2
           class="border-b border-line pb-2 font-mono text-xs uppercase tracking-[0.14em] text-accent print:border-neutral-300 print:text-black"
         >
-          Datos personales
+          {t.datos}
         </h2>
         <dl class="mt-4 space-y-2 print:mt-2 print:space-y-1">
           {
             [
-              { clave: 'Edad', valor: `${perfil.edad} años` },
-              { clave: 'Nacionalidad', valor: perfil.nacionalidad },
-              { clave: 'Situación laboral', valor: perfil.permiso },
+              { clave: t.edad, valor: `${perfil.edad} ${t.anios}` },
+              { clave: t.nacionalidad, valor: perfil.nacionalidad },
+              { clave: t.situacion, valor: perfil.permiso },
               {
-                clave: 'Idiomas',
+                clave: t.idiomas,
                 valor: perfil.idiomas.map((i) => `${i.idioma} (${i.nivel})`).join(' · '),
               },
-              { clave: 'Disponibilidad', valor: `${perfil.modalidad} · ${perfil.ubicacion}` },
+              { clave: t.disponibilidad, valor: `${perfil.modalidad} · ${perfil.ubicacion}` },
             ].map((fila) => (
               <div class="flex flex-col gap-x-4 sm:flex-row">
                 <dt class="cv-tenue w-52 shrink-0 font-mono text-xs uppercase tracking-wide text-muted print:text-[9pt]">

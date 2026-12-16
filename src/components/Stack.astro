@@ -1,13 +1,19 @@
 ---
 import Section from './Section.astro';
-import { stack } from '@/data/stack';
+import { getStack } from '@/data/stack';
+import { toLocale } from '@/i18n';
+import { ui } from '@/i18n/ui';
+
+const locale = toLocale(Astro.currentLocale);
+const t = ui[locale].stack;
+const stack = getStack(locale);
 ---
 
 <Section
   id="stack"
-  etiqueta="Herramientas"
-  titulo="Stack técnico"
-  intro="Lo que uso a diario, no todo lo que he tocado alguna vez."
+  etiqueta={t.eyebrow}
+  titulo={t.titulo}
+  intro={t.intro}
 >
   <div class="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
     {

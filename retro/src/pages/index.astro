@@ -3,12 +3,25 @@ import { Image } from 'astro:assets';
 import Retro from '../layouts/Retro.astro';
 import Ventana from '../components/Ventana.astro';
 import foto from '@/assets/profile-picture.jpg';
-import { perfil } from '@/data/perfil';
-import { experiencia, metricas } from '@/data/experiencia';
-import { proyectos, proyectosPersonales } from '@/data/proyectos';
-import { stack, especialidades } from '@/data/stack';
-import { perfiles, aficiones, introIntereses } from '@/data/intereses';
+import { getPerfil } from '@/data/perfil';
+import { getExperiencia, getMetricas } from '@/data/experiencia';
+import { getProyectos, getProyectosPersonales } from '@/data/proyectos';
+import { getStack, getEspecialidades } from '@/data/stack';
+import { perfiles, getIntereses } from '@/data/intereses';
 import { jsonLdInicio } from '@/lib/jsonld';
+import { toLocale, localizePath } from '@/i18n';
+import { uiRetro } from '@/i18n/ui-retro';
+
+const locale = toLocale(Astro.currentLocale);
+const t = uiRetro[locale].inicio;
+const perfil = getPerfil(locale);
+const experiencia = getExperiencia(locale);
+const metricas = getMetricas(locale);
+const proyectos = getProyectos(locale);
+const proyectosPersonales = getProyectosPersonales(locale);
+const stack = getStack(locale);
+const especialidades = getEspecialidades(locale);
+const { aficiones, introIntereses } = getIntereses(locale);
 
 // Igual que en el sitio principal: un perfil sin URL no se publica.
 // El cursor va pegado a la última palabra del nombre.
@@ -22,7 +35,7 @@ const visibles = perfiles.filter((p) => p.url !== null || p.enlazable === false)
 <Retro
   titulo={`${perfil.nombre} — ${perfil.rol}`}
   descripcion={perfil.descripcion}
-  jsonLd={jsonLdInicio()}
+  jsonLd={jsonLdInicio(locale)}
 >
   <!-- Ficha principal -->
   <section class="ventana" aria-labelledby="inicio-titulo">
@@ -39,9 +52,10 @@ const visibles = perfiles.filter((p) => p.url !== null || p.enlazable === false)
           <div class="foto__marco">
             <Image
               src={foto}
-              alt={`Fotografía de ${perfil.nombre}`}
-              width={72}
-              height={72}
+              alt={perfil.nombre}
+              width={160}
+              height={160}
+              densities={[1, 2]}
               loading="eager"
             />
           </div>
@@ -60,9 +74,9 @@ const visibles = perfiles.filter((p) => p.url !== null || p.enlazable === false)
           </ul>
 
           <div class="acciones">
-            <a class="boton boton--primario" href={`mailto:${perfil.email}`}>Escríbeme</a>
-            <a class="boton" href="/cv">Ver currículum</a>
-            <a class="boton" href={perfil.cvPdf} download>CV en PDF</a>
+            <a class="boton boton--primario" href={`mailto:${perfil.email}`}>{t.escribeme}</a>
+            <a class="boton" href={localizePath('/cv', locale)}>{t.verCv}</a>
+            <a class="boton" href={perfil.cvPdf} download>{t.cvPdf}</a>
           </div>
         </div>
       </div>
@@ -84,7 +98,7 @@ const visibles = perfiles.filter((p) => p.url !== null || p.enlazable === false)
   </section>
 
   <!-- Especialidades -->
-  <Ventana id="especialidades" titulo="LO QUE HAGO" comando="TYPE ESPECIAL.TXT">
+  <Ventana id="especialidades" titulo={t.especialidades.titulo} comando={t.especialidades.cmd}>
     <ul class="rejilla rejilla--3">
       {
         especialidades.map((e) => (
@@ -103,7 +117,7 @@ const visibles = perfiles.filter((p) => p.url !== null || p.enlazable === false)
   </Ventana>
 
   <!-- Experiencia -->
-  <Ventana id="experiencia" titulo="EXPERIENCIA" comando="TYPE HISTORIAL.LOG">
+  <Ventana id="experiencia" titulo={t.experiencia.titulo} comando={t.experiencia.cmd}>
     <ol class="registro">
       {
         experiencia.map((p) => (
@@ -120,8 +134,8 @@ const visibles = perfiles.filter((p) => p.url !== null || p.enlazable === false)
               ))}
             </ul>
             <ul class="etiquetas" aria-label="Tecnologías">
-              {p.tecnologias.map((t) => (
-                <li>{t}</li>
+              {p.tecnologias.map((tec) => (
+                <li>{tec}</li>
               ))}
             </ul>
           </li>
@@ -133,15 +147,15 @@ const visibles = perfiles.filter((p) => p.url !== null || p.enlazable === false)
   <!-- Proyectos -->
   <Ventana
     id="proyectos"
-    titulo="PROYECTOS DESTACADOS"
-    comando="DIR C:\PROYECTOS"
-    intro="Herramientas de operación de red que he desarrollado en el trabajo. Cada ficha explica el problema, la solución y el resultado."
+    titulo={t.proyectos.titulo}
+    comando={t.proyectos.cmd}
+    intro={t.proyectos.intro}
   >
     <ul class="dir">
       {
         proyectos.map((p) => (
           <li>
-            <a href={`/proyectos/${p.slug}`}>
+            <a href={localizePath(`/proyectos/${p.slug}`, locale)}>
               <span class="dir__cifra">
                 {p.metrica.valor}
                 <small>{p.metrica.etiqueta}</small>
@@ -156,16 +170,16 @@ const visibles = perfiles.filter((p) => p.url !== null || p.enlazable === false)
       }
     </ul>
     <p class="tenue nota">
-      {proyectos.length} archivo(s) · haz clic en uno para abrirlo
+      {t.proyectos.nota(proyectos.length)}
     </p>
   </Ventana>
 
   <!-- Proyectos personales -->
   <Ventana
     id="personales"
-    titulo="PROYECTOS PERSONALES"
-    comando="DIR C:\PERSONAL"
-    intro="Lo que construyo en mi tiempo libre, sobre todo herramientas que me habría gustado tener."
+    titulo={t.personales.titulo}
+    comando={t.personales.cmd}
+    intro={t.personales.intro}
   >
     <ul class="personales">
       {
@@ -178,8 +192,8 @@ const visibles = perfiles.filter((p) => p.url !== null || p.enlazable === false)
             <p class="personales__resumen">{p.resumen}</p>
             <p>{p.descripcion}</p>
             <ul class="etiquetas" aria-label="Tecnologías">
-              {p.tecnologias.map((t) => (
-                <li>{t}</li>
+              {p.tecnologias.map((tec) => (
+                <li>{tec}</li>
               ))}
             </ul>
             <p class="personales__enlaces">
@@ -196,13 +210,13 @@ const visibles = perfiles.filter((p) => p.url !== null || p.enlazable === false)
   </Ventana>
 
   <!-- Stack -->
-  <Ventana id="stack" titulo="STACK" comando="MEM /C">
+  <Ventana id="stack" titulo={t.stack.titulo} comando={t.stack.cmd}>
     <table class="tabla">
-      <caption class="sr-only">Stack técnico por categoría</caption>
+      <caption class="sr-only">{t.stack.caption}</caption>
       <thead>
         <tr>
-          <th scope="col">Categoría</th>
-          <th scope="col">Herramientas</th>
+          <th scope="col">{t.stack.categoria}</th>
+          <th scope="col">{t.stack.herramientas}</th>
         </tr>
       </thead>
       <tbody>
@@ -219,22 +233,22 @@ const visibles = perfiles.filter((p) => p.url !== null || p.enlazable === false)
   </Ventana>
 
   <!-- Sobre mí -->
-  <Ventana id="sobre-mi" titulo="SOBRE MÍ" comando="TYPE LEEME.TXT">
+  <Ventana id="sobre-mi" titulo={t.sobreMi.titulo} comando={t.sobreMi.cmd}>
     {perfil.presentacion.map((p) => <p>{p}</p>)}
     <hr />
     <dl class="cv-datos">
-      <dt>Idiomas</dt>
+      <dt>{t.sobreMi.idiomas}</dt>
       <dd>{perfil.idiomas.map((i) => `${i.idioma} (${i.nivel})`).join(' · ')}</dd>
-      <dt>Nacionalidad</dt>
+      <dt>{t.sobreMi.nacionalidad}</dt>
       <dd>{perfil.nacionalidad}</dd>
-      <dt>Permiso</dt>
+      <dt>{t.sobreMi.permiso}</dt>
       <dd>{perfil.permiso}</dd>
     </dl>
   </Ventana>
 
   <!-- Perfiles -->
-  <Ventana id="perfiles" titulo="DÓNDE ENCONTRARME" comando="DIR ENLACES" intro={introIntereses}>
-    <p><strong>Aficiones:</strong> {aficiones.join(' · ')}</p>
+  <Ventana id="perfiles" titulo={t.perfiles.titulo} comando={t.perfiles.cmd} intro={introIntereses}>
+    <p><strong>{t.perfiles.aficiones}</strong> {aficiones.join(' · ')}</p>
     <ul class="enlaces">
       {
         visibles.map((p) => (

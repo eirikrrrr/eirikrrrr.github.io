@@ -127,6 +127,124 @@ export const proyectos: Proyecto[] = [
 
 export const proyectosPorSlug = new Map(proyectos.map((p) => [p.slug, p]));
 
+// ─────────────────────────────────────────────────────────────────
+// Variante en inglés. Mantiene los `slug` y las métricas numéricas
+// (compartidas entre idiomas) y traduce títulos, prosa y etiquetas.
+// ─────────────────────────────────────────────────────────────────
+import type { Locale } from '@/i18n';
+
+export const proyectosEn: Proyecto[] = [
+  {
+    slug: 'motor-ssh-masivo',
+    titulo: 'Concurrent connection engine for 10,000+ network devices',
+    tituloCorto: 'Mass SSH engine',
+    gancho:
+      'Opens thousands of SSH sessions in parallel, extracts information from each device and applies configuration reproducibly.',
+    metrica: { valor: '+10,000', etiqueta: 'devices per run' },
+    problema:
+      'To know the state of a large network fleet, you had to log into device after device. Simple questions — which firmware each router runs, which interfaces are down, which devices still carry an old configuration — turned into days of manual work for several people. And by the time the answer finally arrived, it was already out of date.',
+    solucion: [
+      'I built an engine in Python that opens concurrent SSH sessions against the whole fleet in a single run. At its core is a connection pool with a configurable concurrency limit. That limit is key: firing ten thousand connections at once saturates both the machine running them and the devices receiving them, so parallelism is tuned to what the network can take, not to what the machine allows.',
+      "The hard part wasn't connecting — it was handling failure well. In a fleet that size there are always devices powered off, with changed credentials, behind a saturated link, or slow to respond. Each connection has its own timeout and retry policy, and an individual failure never stops the run. The final result separates what worked from what failed, with the reason for each failure.",
+      'On top of that transport layer I built the data extraction. The output of a network command is meant to be read by a person, not a program, so a parsing stage turns it into uniform data structures, whatever the vendor or operating-system version.',
+      "The same foundation serves the opposite direction: applying configuration. The mass-configuration scripts reuse the engine to apply templated changes across entire fleets. That way the same change is applied identically on every device, with a record of where it was applied and where it wasn't.",
+    ],
+    resultado: [
+      'Queries that took days of manual work now resolve in a single unattended run.',
+      'Configuration changes are applied identically and reproducibly across the whole fleet.',
+      'Every run produces a report of successes and failures with their cause, instead of leaving devices in an unknown state.',
+      'It became the foundation on which the inventory and topology generation were built.',
+    ],
+    tecnologias: ['Python', 'SSH', 'Concurrency', 'Text parsing', 'Configuration templates'],
+    descripcion:
+      'Python engine that connects via SSH to more than 10,000 network devices in parallel to extract information and apply configuration reproducibly.',
+  },
+  {
+    slug: 'inventario-red-api',
+    titulo: 'Network inventory database and API',
+    tituloCorto: 'Network inventory',
+    gancho:
+      'The real state of the network in a database queryable through an API, instead of spreadsheets nobody keeps up to date.',
+    metrica: { valor: '1', etiqueta: 'source of truth' },
+    problema:
+      "Information about the fleet was scattered across spreadsheets, documents and the memory of whoever had been on the team longest. Each source said something different and none quite matched what was actually connected. Without a reliable inventory, any automation inherited those errors: you can't automate over a list of devices you're not sure is correct.",
+    solucion: [
+      'I designed the data model around what the network itself can answer. Instead of an inventory someone maintains by hand, the schema captures what the mass-connection engine extracts straight from the devices: identification, model, version, interfaces, addressing and the relationships between devices.',
+      "The trickiest part of the model was history. An inventory that only stores the current state answers «what's there now» but not «what changed since last week», which is usually the useful question when something breaks. So the schema preserves each device's evolution instead of overwriting its previous state.",
+      'On top I built a REST API that exposes the inventory to the rest of the tools and people. That changed how the team works: whoever needs a network fact makes a request instead of asking a colleague for a file, and the systems that use the inventory no longer depend on manual exports.',
+      'The API became the central piece: topology generation, the configuration scripts and the day-to-day queries all read from the same source, so there are no longer two versions of the truth.',
+    ],
+    resultado: [
+      'An inventory that updates from the network itself, not from the memory of whoever remembers to edit it.',
+      'Change history per device, useful for knowing what was modified before an incident.',
+      'API access for the rest of the tools, which stopped keeping their own copies.',
+      "The base the team's other automations rely on.",
+    ],
+    tecnologias: ['Python', 'FastAPI', 'PostgreSQL', 'REST API', 'Data modeling'],
+    descripcion:
+      'Network inventory database and REST API: a single source of truth fed automatically from the devices themselves.',
+  },
+  {
+    slug: 'topologia-zabbix',
+    titulo: 'Automatic topology-map generation in Zabbix',
+    tituloCorto: 'Automatic topology in Zabbix',
+    gancho:
+      'Network maps used to be drawn by hand in Zabbix. Now they generate themselves — tidy and always up to date.',
+    metrica: { valor: '0', etiqueta: 'maps drawn by hand' },
+    problema:
+      "Zabbix topology maps were built by dragging icons onto the canvas, one by one. It was slow, but the deeper problem was worse: the moment the network changed, the map stopped being accurate. During an incident, an outdated map doesn't just fail to help — it wastes time on links that no longer exist.",
+    solucion: [
+      'I built a tool that constructs the maps from the real state of the network. It takes the relationships between devices from the inventory, translates them into the elements and links Zabbix understands, and creates the map through its API.',
+      'The most interesting part was the layout. Placing nodes with no order produces an unreadable tangle, and a network map is only useful if you can grasp it at a glance. I implemented a positioning that orders nodes by the network hierarchy, so the map reads top to bottom following the fleet\'s real structure.',
+      "Because generation is automatic and reproducible, regenerating a map costs the same as looking one up. The map stops being a document you have to maintain and becomes a view derived from the inventory, which by definition can't drift out of sync.",
+    ],
+    resultado: [
+      'Maps are no longer drawn by hand in Zabbix.',
+      "Readable maps, with nodes ordered by the network's real hierarchy.",
+      "The topology regenerates from the inventory when needed, so it doesn't go stale.",
+      'During an incident, the map reflects the network that actually exists.',
+    ],
+    tecnologias: ['Python', 'Zabbix API', 'Layout algorithms', 'Graphs'],
+    descripcion:
+      'Tool that automatically generates network topology maps in Zabbix, ordered by hierarchy and always in sync with the inventory.',
+  },
+  {
+    slug: 'bots-slack-discord',
+    titulo: 'Slack and Discord bots connected to internal systems',
+    tituloCorto: 'Slack & Discord bots',
+    gancho:
+      'The information and actions of the internal tools, available in the chat where the team already works.',
+    metrica: { valor: '2', etiqueta: 'chat platforms' },
+    problema:
+      'The internal tools solved the technical problem but not the human one: to get a fact you had to open a terminal, remember the command or enter a dashboard only a few knew how to use. The information existed, but it didn\'t circulate, and the same questions always ended up with the same two or three people.',
+    solucion: [
+      'I built bots for Slack and Discord that expose those tools as chat commands. The team asks in the channel and the bot answers with the fact already formatted, without anyone having to learn the tool behind it.',
+      "The business logic doesn't live in the bot. The bots are a thin presentation layer over the same internal APIs the rest of the systems use. That way rules aren't duplicated, and adding a new chat platform means writing an adapter, not rebuilding everything.",
+      'The two platforms are less alike than they look: Slack and Discord differ in their command model, in the format of rich messages and in the maximum response size. So the common layer produces a neutral result and each adapter translates it into its platform\'s format.',
+      "Access control needs special care: a bot that runs actions on internal systems from a chat is a new attack surface. Read operations and modifying operations are separated, and the latter check who's requesting them before running.",
+    ],
+    resultado: [
+      'Internal information stopped being locked inside tools only a few people used.',
+      'Routine queries get resolved in the channel itself, without interrupting anyone.',
+      'A single logic base for both platforms: a new command works on both.',
+      "Sensitive actions are separated from queries and verify who's requesting them.",
+    ],
+    tecnologias: ['Python', 'Slack API', 'Discord API', 'REST APIs', 'Webhooks'],
+    descripcion:
+      'Slack and Discord bots that expose internal tools and data as chat commands, over a shared logic layer and with access control on sensitive actions.',
+  },
+];
+
+/** Casos técnicos en el idioma dado. */
+export function getProyectos(locale: Locale): Proyecto[] {
+  return locale === 'en' ? proyectosEn : proyectos;
+}
+
+/** Un caso técnico por su slug, en el idioma dado. */
+export function getProyecto(slug: string, locale: Locale): Proyecto | undefined {
+  return getProyectos(locale).find((p) => p.slug === slug);
+}
+
 /**
  * Proyectos personales: lo que construyo fuera del trabajo. No tienen página
  * propia; cada uno enlaza a su web o a su repositorio.
@@ -140,6 +258,41 @@ export interface ProyectoPersonal {
   tecnologias: string[];
   estado: string;
   enlaces: { texto: string; url: string }[];
+}
+
+export const proyectosPersonalesEn: ProyectoPersonal[] = [
+  {
+    nombre: 'visual-tracert',
+    resumen: 'A web platform for learning networking by breaking and fixing real labs.',
+    descripcion:
+      "Each challenge is a real network with a fault you have to find and fix from the devices' CLI. It includes machines with Linux containers, MikroTik RouterOS and Nokia SR Linux, guides with diagrams, review questions, an XP-based leaderboard and a teacher dashboard. It runs in the browser, with nothing to install.",
+    tecnologias: ['React', 'TypeScript', 'Docker', 'RouterOS', 'SR Linux'],
+    estado: 'Alpha · online',
+    enlaces: [{ texto: 'visualtracert.online', url: 'https://visualtracert.online/' }],
+  },
+  {
+    nombre: 'Wingox',
+    resumen: 'A modern alternative to WinBox for managing MikroTik routers.',
+    descripcion:
+      "A cross-platform desktop app that connects to RouterOS through its official APIs (REST and the binary API). Its main novelty is managing routers on other networks through a proxy or an SSH jump — something WinBox can't do.",
+    tecnologias: ['Tauri', 'Rust', 'React', 'TypeScript', 'RouterOS API'],
+    estado: 'In development',
+    enlaces: [{ texto: 'github.com/eirikrrrr/Wingox', url: 'https://github.com/eirikrrrr/Wingox' }],
+  },
+  {
+    nombre: 'Anime TV',
+    resumen: "A desktop anime player that shows your friends what you're watching.",
+    descripcion:
+      'It searches the AniList catalog, orders episodes by your preferred languages and streams them with an embedded mpv. It supports Stremio addons and Torznab and RSS sources, and updates your Discord profile with the series and episode you are watching.',
+    tecnologias: ['Tauri', 'Rust', 'React', 'TypeScript', 'mpv'],
+    estado: 'Alpha · Windows',
+    enlaces: [{ texto: 'github.com/eirikrrrr/ani-tv', url: 'https://github.com/eirikrrrr/ani-tv' }],
+  },
+];
+
+/** Proyectos personales en el idioma dado. */
+export function getProyectosPersonales(locale: Locale): ProyectoPersonal[] {
+  return locale === 'en' ? proyectosPersonalesEn : proyectosPersonales;
 }
 
 export const proyectosPersonales: ProyectoPersonal[] = [

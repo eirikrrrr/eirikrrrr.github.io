@@ -57,3 +57,50 @@ export const especialidades = [
     items: ['LLMs', 'Claude Code', 'Opencode', 'Automatización'],
   },
 ] as const;
+
+// ── Variante en inglés ────────────────────────────────────────────
+import type { Locale } from '@/i18n';
+
+export const stackEn: GrupoStack[] = [
+  { categoria: 'Languages', items: ['Python', 'Go', 'JavaScript'] },
+  { categoria: 'Backend & APIs', items: ['FastAPI', 'Django', 'REST APIs'] },
+  { categoria: 'Databases', items: ['PostgreSQL', 'MariaDB', 'SQLite'] },
+  { categoria: 'Vendors', items: ['MikroTik', 'Cisco', 'Juniper'] },
+  {
+    categoria: 'Networking & ops',
+    items: ['Mass SSH', 'OSPF', 'Firewalls', 'Routers & switches', 'Zabbix'],
+  },
+  { categoria: 'Frontend', items: ['HTML', 'CSS'] },
+  { categoria: 'AI & tooling', items: ['Claude Code', 'Opencode', 'AI agents', 'Git'] },
+];
+
+export const especialidadesEn = [
+  {
+    titulo: 'Network automation',
+    descripcion:
+      'Mass SSH, information extraction, reproducible configuration across entire fleets, and monitoring that keeps itself up to date.',
+    items: ['Python', 'Concurrent SSH', 'MikroTik', 'Cisco', 'Juniper', 'Zabbix'],
+  },
+  {
+    titulo: 'Backend & APIs',
+    descripcion:
+      'Services and databases that turn scattered information into queryable data, from schema design to the production endpoint.',
+    items: ['FastAPI', 'Django', 'PostgreSQL', 'Go'],
+  },
+  {
+    titulo: 'AI agents',
+    descripcion:
+      'I embed language models into real operations workflows, with access to internal tools and data — not in isolated demos.',
+    items: ['LLMs', 'Claude Code', 'Opencode', 'Automation'],
+  },
+] as const;
+
+/** Stack técnico en el idioma dado. */
+export function getStack(locale: Locale): GrupoStack[] {
+  return locale === 'en' ? stackEn : stack;
+}
+
+/** Bloques de especialidad en el idioma dado. */
+export function getEspecialidades(locale: Locale) {
+  return locale === 'en' ? especialidadesEn : especialidades;
+}

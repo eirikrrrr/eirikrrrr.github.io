@@ -1,7 +1,13 @@
 ---
 import Section from './Section.astro';
 import IconoRed from './IconoRed.astro';
-import { perfiles, aficiones, introIntereses } from '@/data/intereses';
+import { perfiles, getIntereses } from '@/data/intereses';
+import { toLocale } from '@/i18n';
+import { ui } from '@/i18n/ui';
+
+const locale = toLocale(Astro.currentLocale);
+const t = ui[locale].perfiles;
+const { aficiones, introIntereses } = getIntereses(locale);
 
 // Un perfil sin URL y enlazable no se publica: el sitio nunca muestra un
 // enlace roto mientras falten datos por rellenar.
@@ -10,8 +16,8 @@ const visibles = perfiles.filter((p) => p.url !== null || p.enlazable === false)
 
 <Section
   id="perfiles"
-  etiqueta="Fuera del trabajo"
-  titulo="Dónde encontrarme"
+  etiqueta={t.eyebrow}
+  titulo={t.titulo}
   intro={introIntereses}
 >
   <ul class="mb-10 flex flex-wrap gap-2">

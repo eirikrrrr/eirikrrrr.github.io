@@ -1,6 +1,6 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "**/*", "../src/data/**/*", "../src/lib/**/*"],
+  "include": [".astro/types.d.ts", "**/*", "../src/data/**/*", "../src/lib/**/*", "../src/i18n/**/*"],
   "exclude": ["../dist-retro"],
   "compilerOptions": {
     "baseUrl": ".",

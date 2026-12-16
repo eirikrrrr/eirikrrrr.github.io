@@ -1,25 +1,35 @@
 ---
 import Retro from '../layouts/Retro.astro';
 import Ventana from '../components/Ventana.astro';
-import { perfil } from '@/data/perfil';
-import { experiencia } from '@/data/experiencia';
-import { proyectos, proyectosPersonales } from '@/data/proyectos';
-import { stack } from '@/data/stack';
+import { getPerfil } from '@/data/perfil';
+import { getExperiencia } from '@/data/experiencia';
+import { getProyectos, getProyectosPersonales } from '@/data/proyectos';
+import { getStack } from '@/data/stack';
 import { jsonLdCv } from '@/lib/jsonld';
+import { toLocale, localizePath } from '@/i18n';
+import { uiRetro } from '@/i18n/ui-retro';
+
+const locale = toLocale(Astro.currentLocale);
+const t = uiRetro[locale].cv;
+const perfil = getPerfil(locale);
+const experiencia = getExperiencia(locale);
+const proyectos = getProyectos(locale);
+const proyectosPersonales = getProyectosPersonales(locale);
+const stack = getStack(locale);
 
 const datos = [
-  { clave: 'Edad', valor: `${perfil.edad} años` },
-  { clave: 'Nacionalidad', valor: perfil.nacionalidad },
-  { clave: 'Situación laboral', valor: perfil.permiso },
-  { clave: 'Idiomas', valor: perfil.idiomas.map((i) => `${i.idioma} (${i.nivel})`).join(' · ') },
-  { clave: 'Disponibilidad', valor: `${perfil.modalidad} · ${perfil.ubicacion}` },
+  { clave: t.edad, valor: `${perfil.edad} ${t.anios}` },
+  { clave: t.nacionalidad, valor: perfil.nacionalidad },
+  { clave: t.situacion, valor: perfil.permiso },
+  { clave: t.idiomas, valor: perfil.idiomas.map((i) => `${i.idioma} (${i.nivel})`).join(' · ') },
+  { clave: t.disponibilidad, valor: `${perfil.modalidad} · ${perfil.ubicacion}` },
 ];
 ---
 
 <Retro
-  titulo={`Currículum — ${perfil.nombre}, ${perfil.rol}`}
-  descripcion={`Currículum de ${perfil.nombre}, ${perfil.rol}.`}
-  jsonLd={jsonLdCv()}
+  titulo={t.titulo(perfil.nombre, perfil.rol)}
+  descripcion={t.descripcion(perfil.nombre, perfil.rol)}
+  jsonLd={jsonLdCv(locale)}
   actual="/cv"
 >
   <Ventana id="cv" titulo="CURRICULUM.DOC" nivel="h1" comando="PRINT CV.DOC">
@@ -30,16 +40,16 @@ const datos = [
       <a href={perfil.github} rel="me noopener">GitHub</a> · {perfil.ubicacion}
     </p>
     <div class="acciones">
-      <a class="boton boton--primario" href={perfil.cvPdf} download>Descargar PDF</a>
-      <a class="boton" href={`mailto:${perfil.email}`}>Escribirme</a>
+      <a class="boton boton--primario" href={perfil.cvPdf} download>{t.descargar}</a>
+      <a class="boton" href={`mailto:${perfil.email}`}>{t.escribirme}</a>
     </div>
   </Ventana>
 
-  <Ventana id="resumen" titulo="RESUMEN">
+  <Ventana id="resumen" titulo={t.resumen}>
     {perfil.resumenCv.map((p) => <p>{p}</p>)}
   </Ventana>
 
-  <Ventana id="cv-experiencia" titulo="EXPERIENCIA">
+  <Ventana id="cv-experiencia" titulo={t.experiencia}>
     <ol class="registro">
       {
         experiencia.map((p) => (
@@ -60,19 +70,19 @@ const datos = [
     </ol>
   </Ventana>
 
-  <Ventana id="cv-proyectos" titulo="PROYECTOS DESTACADOS">
+  <Ventana id="cv-proyectos" titulo={t.proyectos}>
     <ul class="lista">
       {
         proyectos.map((p) => (
           <li>
-            <a href={`/proyectos/${p.slug}`}>{p.tituloCorto}</a>: {p.gancho}
+            <a href={localizePath(`/proyectos/${p.slug}`, locale)}>{p.tituloCorto}</a>: {p.gancho}
           </li>
         ))
       }
     </ul>
   </Ventana>
 
-  <Ventana id="cv-personales" titulo="PROYECTOS PERSONALES">
+  <Ventana id="cv-personales" titulo={t.personales}>
     <ul class="lista">
       {
         proyectosPersonales.map((p) => (
@@ -85,9 +95,9 @@ const datos = [
     </ul>
   </Ventana>
 
-  <Ventana id="cv-stack" titulo="STACK">
+  <Ventana id="cv-stack" titulo={t.stack}>
     <table class="tabla">
-      <caption class="sr-only">Stack técnico por categoría</caption>
+      <caption class="sr-only">{t.caption}</caption>
       <tbody>
         {
           stack.map((g) => (
@@ -101,7 +111,7 @@ const datos = [
     </table>
   </Ventana>
 
-  <Ventana id="cv-datos" titulo="DATOS">
+  <Ventana id="cv-datos" titulo={t.datos}>
     <dl class="cv-datos">
       {
         datos.map((d) => (

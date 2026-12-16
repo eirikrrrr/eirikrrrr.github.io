@@ -487,8 +487,6 @@ img {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  /* Foto "pixelada": se pide pequeña y se escala sin suavizar. */
-  image-rendering: pixelated;
   border: 2px solid;
   border-color: var(--shadow) var(--hi) var(--hi) var(--shadow);
 }

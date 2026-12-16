@@ -51,3 +51,24 @@ export const perfiles: Perfil[] = [
 
 export const introIntereses =
   'Contratar a alguien que no conoces siempre implica cierta confianza. Aquí tienes el resto de mi presencia en internet, por si ayuda a conocerme un poco mejor.';
+
+// ── Variante en inglés ────────────────────────────────────────────
+// Los perfiles (red, handle, URL) no se traducen: son datos compartidos.
+import type { Locale } from '@/i18n';
+
+export const aficionesEn: string[] = [
+  'Video games',
+  'Music',
+  'Tinkering with hardware',
+  'Reading about computer architecture',
+];
+
+export const introInteresesEn =
+  "Hiring someone you don't know always takes a bit of trust. Here's the rest of my presence online, in case it helps you get to know me a little better.";
+
+/** Aficiones e intro de la sección «Fuera del trabajo» en el idioma dado. */
+export function getIntereses(locale: Locale) {
+  return locale === 'en'
+    ? { aficiones: aficionesEn, introIntereses: introInteresesEn }
+    : { aficiones, introIntereses };
+}

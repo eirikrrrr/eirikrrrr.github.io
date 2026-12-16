@@ -1,49 +1,55 @@
 ---
 import Retro from '../../layouts/Retro.astro';
 import Ventana from '../../components/Ventana.astro';
-import { proyectos } from '@/data/proyectos';
-import { perfil } from '@/data/perfil';
+import { proyectos, getProyectos } from '@/data/proyectos';
+import { getPerfil } from '@/data/perfil';
 import { jsonLdProyecto } from '@/lib/jsonld';
+import { toLocale, localizePath } from '@/i18n';
+import { uiRetro } from '@/i18n/ui-retro';
 
 export function getStaticPaths() {
-  return proyectos.map((proyecto) => ({
-    params: { slug: proyecto.slug },
-    props: { proyecto },
-  }));
+  // Los slugs son comunes a ambos idiomas; el contenido se resuelve por idioma.
+  return proyectos.map((proyecto) => ({ params: { slug: proyecto.slug } }));
 }
 
-const { proyecto } = Astro.props;
-const indice = proyectos.findIndex((p) => p.slug === proyecto.slug);
-const siguiente = proyectos[(indice + 1) % proyectos.length]!;
+const locale = toLocale(Astro.currentLocale);
+const t = uiRetro[locale].proyecto;
+const perfil = getPerfil(locale);
+const lista = getProyectos(locale);
+
+const { slug } = Astro.params;
+const indice = lista.findIndex((p) => p.slug === slug);
+const proyecto = lista[indice]!;
+const siguiente = lista[(indice + 1) % lista.length]!;
 const archivo = `${proyecto.slug.toUpperCase().replace(/-/g, '_').slice(0, 8)}.TXT`;
 ---
 
 <Retro
   titulo={`${proyecto.tituloCorto} — ${perfil.nombreCorto}`}
   descripcion={proyecto.descripcion}
-  jsonLd={jsonLdProyecto(proyecto)}
+  jsonLd={jsonLdProyecto(proyecto, locale)}
   actual="/#proyectos"
 >
-  <nav class="migas" aria-label="Migas de pan">
-    C:\&gt; <a href="/">INICIO</a> \ <a href="/#proyectos">PROYECTOS</a> \ <span>{archivo}</span>
+  <nav class="migas" aria-label={t.migas}>
+    C:\&gt; <a href={localizePath('/', locale)}>{t.inicio}</a> \ <a href={localizePath('/#proyectos', locale)}>{t.proyectos}</a> \ <span>{archivo}</span>
   </nav>
 
   <Ventana id="proyecto" titulo={proyecto.titulo} nivel="h1" comando={`TYPE ${archivo}`}>
     <p class="claim">{proyecto.gancho}</p>
     <ul class="etiquetas" aria-label="Tecnologías">
-      {proyecto.tecnologias.map((t) => <li>{t}</li>)}
+      {proyecto.tecnologias.map((tec) => <li>{tec}</li>)}
     </ul>
     <hr />
 
     <div class="proyecto">
       <article>
-        <h2>El problema</h2>
+        <h2>{t.problema}</h2>
         <p>{proyecto.problema}</p>
 
-        <h2>Qué construí</h2>
+        <h2>{t.construido}</h2>
         {proyecto.solucion.map((p) => <p>{p}</p>)}
 
-        <h2>Resultado</h2>
+        <h2>{t.resultado}</h2>
         <ul class="lista">
           {proyecto.resultado.map((r) => <li>{r}</li>)}
         </ul>
@@ -53,21 +59,21 @@ const archivo = `${proyecto.slug.toUpperCase().replace(/-/g, '_').slice(0, 8)}.T
         <p class="cifra">{proyecto.metrica.valor}</p>
         <p class="tenue">{proyecto.metrica.etiqueta}</p>
         <hr />
-        <p>¿Te interesa cómo está resuelto por dentro? Puedo entrar en detalle.</p>
-        <a class="boton boton--primario" href={`mailto:${perfil.email}`}>Hablemos</a>
+        <p>{t.interesa}</p>
+        <a class="boton boton--primario" href={`mailto:${perfil.email}`}>{t.hablemos}</a>
       </aside>
     </div>
   </Ventana>
 
-  <section class="ventana" aria-label="Siguiente proyecto">
+  <section class="ventana" aria-label={t.siguienteAria}>
     <div class="ventana__cuerpo siguiente">
       <p>
-        <span class="tenue">Siguiente archivo:</span><br />
+        <span class="tenue">{t.siguienteArchivo}</span><br />
         <strong>{siguiente.tituloCorto}</strong>
       </p>
       <div class="acciones">
-        <a class="boton" href="/#proyectos">← Todos</a>
-        <a class="boton boton--primario" href={`/proyectos/${siguiente.slug}`}>Abrir →</a>
+        <a class="boton" href={localizePath('/#proyectos', locale)}>{t.todos}</a>
+        <a class="boton boton--primario" href={localizePath(`/proyectos/${siguiente.slug}`, locale)}>{t.abrir}</a>
       </div>
     </div>
   </section>

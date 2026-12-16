@@ -1,13 +1,19 @@
 ---
 import Section from './Section.astro';
-import { experiencia } from '@/data/experiencia';
+import { getExperiencia } from '@/data/experiencia';
+import { toLocale } from '@/i18n';
+import { ui } from '@/i18n/ui';
+
+const locale = toLocale(Astro.currentLocale);
+const t = ui[locale].experiencia;
+const experiencia = getExperiencia(locale);
 ---
 
 <Section
   id="experiencia"
-  etiqueta="Trayectoria"
-  titulo="De configurar la red a programarla"
-  intro="Dos años configurando equipos a mano y dos escribiendo el software que hace ese trabajo por sí solo."
+  etiqueta={t.eyebrow}
+  titulo={t.titulo}
+  intro={t.intro}
 >
   <ol class="relative border-l border-line pl-8 md:pl-10">
     {

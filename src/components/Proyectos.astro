@@ -1,13 +1,19 @@
 ---
 import Section from './Section.astro';
-import { proyectos } from '@/data/proyectos';
+import { getProyectos } from '@/data/proyectos';
+import { toLocale, localizePath } from '@/i18n';
+import { ui } from '@/i18n/ui';
+
+const locale = toLocale(Astro.currentLocale);
+const t = ui[locale].proyectos;
+const proyectos = getProyectos(locale);
 ---
 
 <Section
   id="proyectos"
-  etiqueta="Proyectos"
-  titulo="Lo que he construido"
-  intro="Herramientas internas de operación de red. Cada una nació de un problema concreto que costaba días de trabajo manual."
+  etiqueta={t.eyebrow}
+  titulo={t.titulo}
+  intro={t.intro}
   fondo
 >
   <div class="grid gap-6 md:grid-cols-2">
@@ -20,7 +26,7 @@ import { proyectos } from '@/data/proyectos';
           </div>
 
           <h3 class="mt-4 text-lg font-semibold leading-snug">
-            <a href={`/proyectos/${p.slug}`} class="after:absolute after:inset-0">
+            <a href={localizePath(`/proyectos/${p.slug}`, locale)} class="after:absolute after:inset-0">
               <span class="relative">{p.tituloCorto}</span>
             </a>
           </h3>
@@ -36,7 +42,7 @@ import { proyectos } from '@/data/proyectos';
           </ul>
 
           <p class="mt-6 font-mono text-sm text-accent transition-transform group-hover:translate-x-1">
-            Ver el caso →
+            {t.verCaso}
           </p>
         </article>
       ))

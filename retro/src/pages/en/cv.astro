@@ -1,0 +1,126 @@
+---
+import Retro from '../../layouts/Retro.astro';
+import Ventana from '../../components/Ventana.astro';
+import { getPerfil } from '@/data/perfil';
+import { getExperiencia } from '@/data/experiencia';
+import { getProyectos, getProyectosPersonales } from '@/data/proyectos';
+import { getStack } from '@/data/stack';
+import { jsonLdCv } from '@/lib/jsonld';
+import { toLocale, localizePath } from '@/i18n';
+import { uiRetro } from '@/i18n/ui-retro';
+
+const locale = toLocale(Astro.currentLocale);
+const t = uiRetro[locale].cv;
+const perfil = getPerfil(locale);
+const experiencia = getExperiencia(locale);
+const proyectos = getProyectos(locale);
+const proyectosPersonales = getProyectosPersonales(locale);
+const stack = getStack(locale);
+
+const datos = [
+  { clave: t.edad, valor: `${perfil.edad} ${t.anios}` },
+  { clave: t.nacionalidad, valor: perfil.nacionalidad },
+  { clave: t.situacion, valor: perfil.permiso },
+  { clave: t.idiomas, valor: perfil.idiomas.map((i) => `${i.idioma} (${i.nivel})`).join(' · ') },
+  { clave: t.disponibilidad, valor: `${perfil.modalidad} · ${perfil.ubicacion}` },
+];
+---
+
+<Retro
+  titulo={t.titulo(perfil.nombre, perfil.rol)}
+  descripcion={t.descripcion(perfil.nombre, perfil.rol)}
+  jsonLd={jsonLdCv(locale)}
+  actual="/cv"
+>
+  <Ventana id="cv" titulo="CURRICULUM.DOC" nivel="h1" comando="PRINT CV.DOC">
+    <p class="claim"><strong>{perfil.nombre}</strong> · {perfil.rol}</p>
+    <p>
+      <a href={`mailto:${perfil.email}`}>{perfil.email}</a> ·
+      <a href={perfil.linkedin} rel="me noopener">LinkedIn</a> ·
+      <a href={perfil.github} rel="me noopener">GitHub</a> · {perfil.ubicacion}
+    </p>
+    <div class="acciones">
+      <a class="boton boton--primario" href={perfil.cvPdf} download>{t.descargar}</a>
+      <a class="boton" href={`mailto:${perfil.email}`}>{t.escribirme}</a>
+    </div>
+  </Ventana>
+
+  <Ventana id="resumen" titulo={t.resumen}>
+    {perfil.resumenCv.map((p) => <p>{p}</p>)}
+  </Ventana>
+
+  <Ventana id="cv-experiencia" titulo={t.experiencia}>
+    <ol class="registro">
+      {
+        experiencia.map((p) => (
+          <li>
+            <span class="registro__fecha">{p.periodo}</span>
+            <h3>{p.cargo}</h3>
+            <p class="registro__empresa">
+              {p.empresa} · {p.ubicacion}
+            </p>
+            <ul class="lista">
+              {p.logros.map((l) => (
+                <li>{l}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </Ventana>
+
+  <Ventana id="cv-proyectos" titulo={t.proyectos}>
+    <ul class="lista">
+      {
+        proyectos.map((p) => (
+          <li>
+            <a href={localizePath(`/proyectos/${p.slug}`, locale)}>{p.tituloCorto}</a>: {p.gancho}
+          </li>
+        ))
+      }
+    </ul>
+  </Ventana>
+
+  <Ventana id="cv-personales" titulo={t.personales}>
+    <ul class="lista">
+      {
+        proyectosPersonales.map((p) => (
+          <li>
+            <a href={p.enlaces[0]!.url} target="_blank" rel="noopener">{p.nombre}</a>: {p.resumen}
+            <span class="tenue"> ({p.estado})</span>
+          </li>
+        ))
+      }
+    </ul>
+  </Ventana>
+
+  <Ventana id="cv-stack" titulo={t.stack}>
+    <table class="tabla">
+      <caption class="sr-only">{t.caption}</caption>
+      <tbody>
+        {
+          stack.map((g) => (
+            <tr>
+              <th scope="row">{g.categoria}</th>
+              <td>{g.items.join(' · ')}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </Ventana>
+
+  <Ventana id="cv-datos" titulo={t.datos}>
+    <dl class="cv-datos">
+      {
+        datos.map((d) => (
+          <>
+            <dt>{d.clave}</dt>
+            <dd>{d.valor}</dd>
+          </>
+        ))
+      }
+    </dl>
+  </Ventana>
+</Retro>

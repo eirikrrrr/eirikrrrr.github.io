@@ -1,13 +1,19 @@
 ---
 import Section from './Section.astro';
-import { especialidades } from '@/data/stack';
+import { getEspecialidades } from '@/data/stack';
+import { toLocale } from '@/i18n';
+import { ui } from '@/i18n/ui';
+
+const locale = toLocale(Astro.currentLocale);
+const t = ui[locale].especialidades;
+const especialidades = getEspecialidades(locale);
 ---
 
 <Section
   id="especialidades"
-  etiqueta="Qué hago"
-  titulo="Core"
-  intro="Vengo de operar la red y ahora la programo. Esa mezcla es lo que me permite automatizar cosas que solo se le ocurren a quien las ha hecho a mano."
+  etiqueta={t.eyebrow}
+  titulo={t.titulo}
+  intro={t.intro}
   fondo
 >
   <div class="grid gap-6 md:grid-cols-3">

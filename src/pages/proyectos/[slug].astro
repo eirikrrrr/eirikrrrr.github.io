@@ -2,27 +2,33 @@
 import Base from '@/layouts/Base.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
-import { proyectos } from '@/data/proyectos';
-import { perfil } from '@/data/perfil';
+import { proyectos, getProyectos } from '@/data/proyectos';
+import { getPerfil } from '@/data/perfil';
 import { jsonLdProyecto } from '@/lib/jsonld';
+import { toLocale, localizePath } from '@/i18n';
+import { ui } from '@/i18n/ui';
 
 export function getStaticPaths() {
-  return proyectos.map((proyecto) => ({
-    params: { slug: proyecto.slug },
-    props: { proyecto },
-  }));
+  // Los slugs son comunes a ambos idiomas; el contenido se resuelve por
+  // idioma dentro del componente a partir de `Astro.currentLocale`.
+  return proyectos.map((proyecto) => ({ params: { slug: proyecto.slug } }));
 }
 
-const { proyecto } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const t = ui[locale].proyecto;
+const perfil = getPerfil(locale);
+const lista = getProyectos(locale);
 
-const indice = proyectos.findIndex((p) => p.slug === proyecto.slug);
-const siguiente = proyectos[(indice + 1) % proyectos.length];
+const { slug } = Astro.params;
+const indice = lista.findIndex((p) => p.slug === slug);
+const proyecto = lista[indice]!;
+const siguiente = lista[(indice + 1) % lista.length]!;
 ---
 
 <Base
   titulo={`${proyecto.tituloCorto} — ${perfil.nombreCorto}`}
   descripcion={proyecto.descripcion}
-  jsonLd={jsonLdProyecto(proyecto)}
+  jsonLd={jsonLdProyecto(proyecto, locale)}
 >
   <Header />
 
@@ -30,10 +36,10 @@ const siguiente = proyectos[(indice + 1) % proyectos.length];
     <article>
       <header class="border-b border-line py-16 md:py-20">
         <div class="container-page">
-          <nav aria-label="Migas de pan" class="font-mono text-xs text-muted">
-            <a href="/" class="transition-colors hover:text-accent">Inicio</a>
+          <nav aria-label={t.migas} class="font-mono text-xs text-muted">
+            <a href={localizePath('/', locale)} class="transition-colors hover:text-accent">{t.inicio}</a>
             <span aria-hidden="true" class="mx-2">/</span>
-            <a href="/#proyectos" class="transition-colors hover:text-accent">Proyectos</a>
+            <a href={localizePath('/#proyectos', locale)} class="transition-colors hover:text-accent">{t.proyectos}</a>
           </nav>
 
           <h1 class="mt-6 max-w-4xl text-3xl font-semibold md:text-5xl">
@@ -44,9 +50,9 @@ const siguiente = proyectos[(indice + 1) % proyectos.length];
 
           <ul class="mt-8 flex flex-wrap gap-2">
             {
-              proyecto.tecnologias.map((t) => (
+              proyecto.tecnologias.map((tec) => (
                 <li class="rounded border border-line bg-surface px-2.5 py-1 font-mono text-xs text-muted">
-                  {t}
+                  {tec}
                 </li>
               ))
             }
@@ -57,19 +63,19 @@ const siguiente = proyectos[(indice + 1) % proyectos.length];
       <div class="container-page grid gap-14 py-16 lg:grid-cols-[minmax(0,42rem)_1fr] lg:gap-20 md:py-20">
         <div class="space-y-12">
           <section>
-            <h2 class="eyebrow">El problema</h2>
+            <h2 class="eyebrow">{t.problema}</h2>
             <p class="mt-4 text-lg text-body">{proyecto.problema}</p>
           </section>
 
           <section>
-            <h2 class="eyebrow">Qué construí</h2>
+            <h2 class="eyebrow">{t.construido}</h2>
             <div class="mt-4 space-y-5 text-lg text-body">
               {proyecto.solucion.map((parrafo) => <p>{parrafo}</p>)}
             </div>
           </section>
 
           <section>
-            <h2 class="eyebrow">Resultado</h2>
+            <h2 class="eyebrow">{t.resultado}</h2>
             <ul class="mt-4 space-y-3">
               {
                 proyecto.resultado.map((r) => (
@@ -93,34 +99,34 @@ const siguiente = proyectos[(indice + 1) % proyectos.length];
             <hr class="my-6 border-line" />
 
             <p class="text-sm text-body">
-              ¿Te interesa cómo está resuelto por dentro? Puedo entrar en detalle.
+              {t.interesa}
             </p>
             <a
               href={`mailto:${perfil.email}`}
               class="mt-4 inline-block rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-void transition-colors hover:bg-accent-soft"
             >
-              Hablemos
+              {t.hablemos}
             </a>
           </div>
         </aside>
       </div>
 
       <nav
-        aria-label="Siguiente proyecto"
+        aria-label={t.siguienteAria}
         class="border-t border-line bg-surface py-12"
       >
         <div class="container-page flex flex-wrap items-center justify-between gap-4">
           <div>
             <p class="font-mono text-xs uppercase tracking-[0.14em] text-muted">
-              Siguiente proyecto
+              {t.siguiente}
             </p>
             <p class="mt-2 text-xl font-semibold text-bright">{siguiente.tituloCorto}</p>
           </div>
           <a
-            href={`/proyectos/${siguiente.slug}`}
+            href={localizePath(`/proyectos/${siguiente.slug}`, locale)}
             class="rounded-md border border-line-strong px-5 py-2.5 font-semibold text-bright transition-colors hover:border-accent hover:text-accent"
           >
-            Verlo →
+            {t.verlo}
           </a>
         </div>
       </nav>

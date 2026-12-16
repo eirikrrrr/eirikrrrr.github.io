@@ -1,0 +1,272 @@
+---
+import { Image } from 'astro:assets';
+import Retro from '../../layouts/Retro.astro';
+import Ventana from '../../components/Ventana.astro';
+import foto from '@/assets/profile-picture.jpg';
+import { getPerfil } from '@/data/perfil';
+import { getExperiencia, getMetricas } from '@/data/experiencia';
+import { getProyectos, getProyectosPersonales } from '@/data/proyectos';
+import { getStack, getEspecialidades } from '@/data/stack';
+import { perfiles, getIntereses } from '@/data/intereses';
+import { jsonLdInicio } from '@/lib/jsonld';
+import { toLocale, localizePath } from '@/i18n';
+import { uiRetro } from '@/i18n/ui-retro';
+
+const locale = toLocale(Astro.currentLocale);
+const t = uiRetro[locale].inicio;
+const perfil = getPerfil(locale);
+const experiencia = getExperiencia(locale);
+const metricas = getMetricas(locale);
+const proyectos = getProyectos(locale);
+const proyectosPersonales = getProyectosPersonales(locale);
+const stack = getStack(locale);
+const especialidades = getEspecialidades(locale);
+const { aficiones, introIntereses } = getIntereses(locale);
+
+// Igual que en el sitio principal: un perfil sin URL no se publica.
+// El cursor va pegado a la última palabra del nombre.
+const palabras = perfil.nombre.split(' ');
+const ultimaPalabra = palabras.pop();
+const inicioNombre = palabras.join(' ');
+
+const visibles = perfiles.filter((p) => p.url !== null || p.enlazable === false);
+---
+
+<Retro
+  titulo={`${perfil.nombre} — ${perfil.rol}`}
+  descripcion={perfil.descripcion}
+  jsonLd={jsonLdInicio(locale)}
+>
+  <!-- Ficha principal -->
+  <section class="ventana" aria-labelledby="inicio-titulo">
+    <div class="ventana__barra">
+      <span class="ventana__titulo" aria-hidden="true">PERFIL.EXE</span>
+      <div class="ventana__botones" aria-hidden="true">
+        <span class="min"></span><span class="max"></span><span class="cerrar"></span>
+      </div>
+    </div>
+
+    <div class="ventana__cuerpo">
+      <div class="ficha">
+        <figure class="foto">
+          <div class="foto__marco">
+            <Image
+              src={foto}
+              alt={perfil.nombre}
+              width={160}
+              height={160}
+              densities={[1, 2]}
+              loading="eager"
+            />
+          </div>
+          <figcaption>FOTO.BMP</figcaption>
+        </figure>
+
+        <div>
+          <h1 id="inicio-titulo">{inicioNombre} <span class="sin-corte">{ultimaPalabra}<span class="cursor" aria-hidden="true"></span></span></h1>
+          <p class="rol">{perfil.rol} · {perfil.subtitulo}</p>
+          <p class="claim">{perfil.claim}</p>
+
+          <ul class="estado">
+            <li>{perfil.disponibilidad}</li>
+            <li>{perfil.ubicacion}</li>
+            <li>{perfil.modalidad}</li>
+          </ul>
+
+          <div class="acciones">
+            <a class="boton boton--primario" href={`mailto:${perfil.email}`}>{t.escribeme}</a>
+            <a class="boton" href={localizePath('/cv', locale)}>{t.verCv}</a>
+            <a class="boton" href={perfil.cvPdf} download>{t.cvPdf}</a>
+          </div>
+        </div>
+      </div>
+
+      <dl class="metricas">
+        {
+          metricas.map((m) => (
+            <div>
+              <dt>{m.etiqueta}</dt>
+              <dd>
+                <span class="cifra">{m.valor}</span>
+                <span class="unidad">{m.unidad}</span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Especialidades -->
+  <Ventana id="especialidades" titulo={t.especialidades.titulo} comando={t.especialidades.cmd}>
+    <ul class="rejilla rejilla--3">
+      {
+        especialidades.map((e) => (
+          <li class="tarjeta">
+            <h3>{e.titulo}</h3>
+            <p>{e.descripcion}</p>
+            <ul class="etiquetas">
+              {e.items.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </Ventana>
+
+  <!-- Experiencia -->
+  <Ventana id="experiencia" titulo={t.experiencia.titulo} comando={t.experiencia.cmd}>
+    <ol class="registro">
+      {
+        experiencia.map((p) => (
+          <li>
+            <span class="registro__fecha">{p.periodo}</span>
+            <h3>{p.cargo}</h3>
+            <p class="registro__empresa">
+              {p.empresa} · {p.ubicacion}
+            </p>
+            <p>{p.resumen}</p>
+            <ul class="lista">
+              {p.logros.map((l) => (
+                <li>{l}</li>
+              ))}
+            </ul>
+            <ul class="etiquetas" aria-label="Tecnologías">
+              {p.tecnologias.map((tec) => (
+                <li>{tec}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </Ventana>
+
+  <!-- Proyectos -->
+  <Ventana
+    id="proyectos"
+    titulo={t.proyectos.titulo}
+    comando={t.proyectos.cmd}
+    intro={t.proyectos.intro}
+  >
+    <ul class="dir">
+      {
+        proyectos.map((p) => (
+          <li>
+            <a href={localizePath(`/proyectos/${p.slug}`, locale)}>
+              <span class="dir__cifra">
+                {p.metrica.valor}
+                <small>{p.metrica.etiqueta}</small>
+              </span>
+              <span>
+                <span class="dir__titulo">{p.tituloCorto}</span>
+                <span class="dir__texto">{p.gancho}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="tenue nota">
+      {t.proyectos.nota(proyectos.length)}
+    </p>
+  </Ventana>
+
+  <!-- Proyectos personales -->
+  <Ventana
+    id="personales"
+    titulo={t.personales.titulo}
+    comando={t.personales.cmd}
+    intro={t.personales.intro}
+  >
+    <ul class="personales">
+      {
+        proyectosPersonales.map((p) => (
+          <li class="tarjeta">
+            <div class="personales__cabecera">
+              <h3>{p.nombre}</h3>
+              <span class="personales__estado">{p.estado}</span>
+            </div>
+            <p class="personales__resumen">{p.resumen}</p>
+            <p>{p.descripcion}</p>
+            <ul class="etiquetas" aria-label="Tecnologías">
+              {p.tecnologias.map((tec) => (
+                <li>{tec}</li>
+              ))}
+            </ul>
+            <p class="personales__enlaces">
+              {p.enlaces.map((e) => (
+                <a href={e.url} target="_blank" rel="noopener">
+                  {e.texto} ↗
+                </a>
+              ))}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </Ventana>
+
+  <!-- Stack -->
+  <Ventana id="stack" titulo={t.stack.titulo} comando={t.stack.cmd}>
+    <table class="tabla">
+      <caption class="sr-only">{t.stack.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.stack.categoria}</th>
+          <th scope="col">{t.stack.herramientas}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          stack.map((g) => (
+            <tr>
+              <th scope="row">{g.categoria}</th>
+              <td>{g.items.join(' · ')}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </Ventana>
+
+  <!-- Sobre mí -->
+  <Ventana id="sobre-mi" titulo={t.sobreMi.titulo} comando={t.sobreMi.cmd}>
+    {perfil.presentacion.map((p) => <p>{p}</p>)}
+    <hr />
+    <dl class="cv-datos">
+      <dt>{t.sobreMi.idiomas}</dt>
+      <dd>{perfil.idiomas.map((i) => `${i.idioma} (${i.nivel})`).join(' · ')}</dd>
+      <dt>{t.sobreMi.nacionalidad}</dt>
+      <dd>{perfil.nacionalidad}</dd>
+      <dt>{t.sobreMi.permiso}</dt>
+      <dd>{perfil.permiso}</dd>
+    </dl>
+  </Ventana>
+
+  <!-- Perfiles -->
+  <Ventana id="perfiles" titulo={t.perfiles.titulo} comando={t.perfiles.cmd} intro={introIntereses}>
+    <p><strong>{t.perfiles.aficiones}</strong> {aficiones.join(' · ')}</p>
+    <ul class="enlaces">
+      {
+        visibles.map((p) => (
+          <li>
+            {p.url ? (
+              <a href={p.url} rel="me noopener" target="_blank">
+                <span>{p.handle}</span>
+                <span class="red">{p.red} ↗</span>
+              </a>
+            ) : (
+              <span class="sin-enlace">
+                <span>{p.handle}</span>
+                <span class="red">{p.red}</span>
+              </span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </Ventana>
+</Retro>

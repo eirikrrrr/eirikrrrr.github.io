@@ -3,17 +3,28 @@ import '@fontsource/vt323/400.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/600.css';
 import '../styles/retro.css';
-import { perfil, navegacion } from '@/data/perfil';
+import { getPerfil, getNavegacion } from '@/data/perfil';
+import {
+  toLocale,
+  otherLocale,
+  switchLocalePath,
+  localizePath,
+  basePath,
+  LOCALE_LABEL,
+} from '@/i18n';
+import { uiRetro } from '@/i18n/ui-retro';
 
 interface Props {
   titulo: string;
   descripcion: string;
   jsonLd?: Record<string, unknown>;
   indexable?: boolean;
-  /** Ruta del menú que se marca como página actual (p. ej. '/cv'). */
+  /** Ruta del menú que se marca como página actual (forma base, p. ej. '/cv'). */
   actual?: string;
   /** `og:type`: `article` en las entradas del blog. */
   tipo?: 'profile' | 'article';
+  /** Páginas que solo existen en español (el blog): sin alternos hreflang. */
+  sinAlterna?: boolean;
 }
 
 const {
@@ -23,38 +34,55 @@ const {
   indexable = true,
   actual = '/',
   tipo = 'profile',
+  sinAlterna = false,
 } = Astro.props;
 
-// Con `build.format: 'file'` el pathname en build es "/cv.html": el canonical
-// tiene que ser la URL pública limpia.
-const ruta =
-  Astro.url.pathname
-    .replace(/index\.html$/, '')
-    .replace(/\.html$/, '')
-    .replace(/\/$/, '') || '/';
-const canonical = new URL(ruta, Astro.site).href;
-const ogImage = new URL('/og-image.png', Astro.site).href;
+const locale = toLocale(Astro.currentLocale);
+const t = uiRetro[locale];
+const perfil = getPerfil(locale);
+const navegacion = getNavegacion(locale);
 
-// El blog solo existe en la variante retro, así que se añade aquí y no en
-// `navegacion` (que también usa el diseño anterior). Va justo antes del CV.
+// Canonical y alternos de idioma. El blog solo existe en español, así que no
+// emite alternos y su conmutador apunta a la home del otro idioma.
+const base = basePath(Astro.url.pathname);
+const urlEs = new URL(localizePath(base, 'es'), Astro.site).href;
+const urlEn = new URL(localizePath(base, 'en'), Astro.site).href;
+const canonical = locale === 'en' ? urlEn : urlEs;
+
+const alt = otherLocale(locale);
+const altHref = sinAlterna ? localizePath('/', alt) : switchLocalePath(Astro.url.pathname, alt);
+const ogLocale = locale === 'en' ? 'en_US' : 'es_ES';
+
+// El blog solo existe en la variante retro y solo en español, así que se
+// añade aquí (no en `navegacion`) y únicamente en el menú en español.
 const menu = [
-  { href: '/', texto: 'Inicio' },
+  { href: localizePath('/', locale), texto: t.menu.inicio },
   ...navegacion.slice(0, -1),
-  { href: '/blog', texto: 'Blog' },
+  ...(locale === 'es' ? [{ href: '/blog', texto: t.menu.blog }] : []),
   ...navegacion.slice(-1),
 ];
+const actualLocal = localizePath(actual, locale);
 const anio = new Date().getFullYear();
 const actualizado = new Date().toISOString().slice(0, 10);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonical} />
+    {
+      !sinAlterna && (
+        <>
+          <link rel="alternate" hreflang="es" href={urlEs} />
+          <link rel="alternate" hreflang="en" href={urlEn} />
+          <link rel="alternate" hreflang="x-default" href={urlEs} />
+        </>
+      )
+    }
     {!indexable && <meta name="robots" content="noindex, follow" />}
     <meta name="author" content={perfil.nombre} />
     <meta name="theme-color" content="#000080" />
@@ -69,12 +97,12 @@ const actualizado = new Date().toISOString().slice(0, 10);
     />
 
     <meta property="og:type" content={tipo} />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={ogLocale} />
     <meta property="og:site_name" content={perfil.nombre} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={new URL('/og-image.png', Astro.site).href} />
     <meta name="twitter:card" content="summary_large_image" />
 
 
@@ -86,20 +114,20 @@ const actualizado = new Date().toISOString().slice(0, 10);
   </head>
 
   <body>
-    <a href="#contenido" class="saltar">Saltar al contenido</a>
+    <a href="#contenido" class="saltar">{t.skip}</a>
 
     <header class="pagina cabecera">
       <pre class="arranque" aria-hidden="true">EIRIKRRRR BIOS v1.986 · 640K OK
-Comprobando red .............. <span class="ok">[ OK ]</span>
-Cargando perfil .............. <span class="ok">[ OK ]</span></pre>
+{t.bios.red} .............. <span class="ok">[ OK ]</span>
+{t.bios.perfil} .............. <span class="ok">[ OK ]</span></pre>
 
       <div class="rotulo">
-        <a href="/" class="rotulo__marca"><span>C:\&gt;</span> eirikrrrr</a>
-        <p class="rotulo__lema">Página personal de {perfil.nombre} · {perfil.rol}</p>
+        <a href={localizePath('/', locale)} class="rotulo__marca"><span>C:\&gt;</span> eirikrrrr</a>
+        <p class="rotulo__lema">{t.lema(perfil.nombre, perfil.rol)}</p>
       </div>
     </header>
 
-    <nav class="menu" aria-label="Principal">
+    <nav class="menu" aria-label={t.menu.principal}>
       <ul class="pagina">
         {
           menu.map((item) => {
@@ -108,7 +136,7 @@ Cargando perfil .............. <span class="ok">[ OK ]</span></pre>
               <li>
                 <a
                   href={item.href}
-                  aria-current={item.href === actual ? 'page' : undefined}
+                  aria-current={item.href === actualLocal ? 'page' : undefined}
                 >
                   <kbd>{primera}</kbd>{resto.join('')}
                 </a>
@@ -116,6 +144,11 @@ Cargando perfil .............. <span class="ok">[ OK ]</span></pre>
             );
           })
         }
+        <li class="menu__idioma">
+          <a href={altHref} hreflang={alt} aria-label={t.lang.switchAria}>
+            [{LOCALE_LABEL[alt]}]
+          </a>
+        </li>
       </ul>
     </nav>
 
@@ -124,23 +157,23 @@ Cargando perfil .............. <span class="ok">[ OK ]</span></pre>
     </main>
 
     <footer class="pagina pie">
-      <nav aria-label="Pie de página">
+      <nav aria-label={t.menu.pie}>
         <ul>
           <li><a href={`mailto:${perfil.email}`}>Email</a></li>
           <li><a href={perfil.github} rel="me noopener">GitHub</a></li>
           <li><a href={perfil.linkedin} rel="me noopener">LinkedIn</a></li>
-          <li><a href={perfil.cvPdf} download>CV en PDF</a></li>
+          <li><a href={perfil.cvPdf} download>{t.footer.cvPdf}</a></li>
         </ul>
       </nav>
 
       <ul class="sellos" aria-label="Sellos decorativos">
-        <li class="sello"><span>Hecho con <b>Astro</b></span></li>
-        <li class="sello"><span>Escrito <b>a mano</b></span></li>
-        <li class="sello"><span>Desde <b>{perfil.ubicacionCorta}</b></span></li>
+        <li class="sello"><span>{t.footer.hechoPre} <b>Astro</b></span></li>
+        <li class="sello"><span>{t.footer.escritoPre} <b>{t.footer.escritoB}</b></span></li>
+        <li class="sello"><span>{t.footer.desdePre} <b>{perfil.ubicacionCorta}</b></span></li>
       </ul>
 
-      <p>© {anio} {perfil.nombre} · Última actualización: {actualizado}</p>
-      <p>Se ve bien en cualquier pantalla, incluso en una de 640×480.</p>
+      <p>© {anio} {perfil.nombre} · {t.footer.actualizado}: {actualizado}</p>
+      <p>{t.footer.pantalla}</p>
     </footer>
 
   </body>

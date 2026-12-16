@@ -1,5 +1,12 @@
 ---
-import { perfil, navegacion } from '@/data/perfil';
+import { getPerfil, getNavegacion } from '@/data/perfil';
+import { toLocale } from '@/i18n';
+import { ui } from '@/i18n/ui';
+
+const locale = toLocale(Astro.currentLocale);
+const t = ui[locale];
+const perfil = getPerfil(locale);
+const navegacion = getNavegacion(locale);
 
 const anio = new Date().getFullYear();
 ---
@@ -10,7 +17,7 @@ const anio = new Date().getFullYear();
   >
     <p>© {anio} {perfil.nombre}</p>
 
-    <nav aria-label="Pie de página" class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+    <nav aria-label={t.footer.nav} class="flex flex-wrap justify-center gap-x-6 gap-y-2">
       {
         navegacion.map((item) => (
           <a href={item.href} class="transition-colors hover:text-bright">

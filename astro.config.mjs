@@ -8,6 +8,13 @@ export default defineConfig({
   site: 'https://eirikrrrr.github.io',
   base: '/',
   trailingSlash: 'never',
+  // Español por defecto en la raíz; inglés bajo /en. Las páginas en inglés
+  // viven en src/pages/en/ y leen su contenido según `Astro.currentLocale`.
+  i18n: {
+    defaultLocale: 'es',
+    locales: ['es', 'en'],
+    routing: { prefixDefaultLocale: false },
+  },
   integrations: [sitemap()],
   build: {
     // `file` genera /cv.html en vez de /cv/index.html: GitHub Pages sirve

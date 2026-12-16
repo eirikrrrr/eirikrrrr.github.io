@@ -18,6 +18,14 @@ export default defineConfig({
   publicDir: '../public',
   outDir: '../dist-retro',
   server: { port: 4322 },
+  // Español por defecto en la raíz; inglés bajo /en. Las páginas en inglés
+  // viven en src/pages/en/ y leen su contenido según `Astro.currentLocale`.
+  // El blog es solo en español (no se duplica bajo /en).
+  i18n: {
+    defaultLocale: 'es',
+    locales: ['es', 'en'],
+    routing: { prefixDefaultLocale: false },
+  },
   integrations: [sitemap()],
   markdown: {
     // Tema claro: los bloques de código del blog van sobre fondo blanco.

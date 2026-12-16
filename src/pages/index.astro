@@ -12,14 +12,18 @@ import Spotify from '@/components/Spotify.astro';
 import Juegos from '@/components/Juegos.astro';
 import Contacto from '@/components/Contacto.astro';
 import Footer from '@/components/Footer.astro';
-import { perfil } from '@/data/perfil';
+import { getPerfil } from '@/data/perfil';
 import { jsonLdInicio } from '@/lib/jsonld';
+import { toLocale } from '@/i18n';
+
+const locale = toLocale(Astro.currentLocale);
+const perfil = getPerfil(locale);
 ---
 
 <Base
   titulo={`${perfil.nombre} — ${perfil.rol}`}
   descripcion={perfil.descripcion}
-  jsonLd={jsonLdInicio()}
+  jsonLd={jsonLdInicio(locale)}
 >
   <Header />
   <main id="contenido">

@@ -1,11 +1,16 @@
 ---
 import Section from './Section.astro';
+import { toLocale } from '@/i18n';
+import { ui } from '@/i18n/ui';
+
+const locale = toLocale(Astro.currentLocale);
+const t = ui[locale].spotify;
 ---
 
 <Section
   id="spotify"
-  etiqueta="Spotify"
-  titulo="Lo que escucho"
+  etiqueta={t.eyebrow}
+  titulo={t.titulo}
 >
   <div class="relative">
     <iframe
@@ -16,7 +21,7 @@ import Section from './Section.astro';
       allowtransparency="true"
       allow="encrypted-media"
       class="rounded-md"
-      title="Playlist de Spotify"
+      title={t.iframe}
     ></iframe>
   </div>
 </Section>

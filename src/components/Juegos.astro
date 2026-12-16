@@ -1,15 +1,20 @@
 ---
 import Section from './Section.astro';
 import { juegos, portada, fichaSteam } from '@/data/steam';
+import { toLocale } from '@/i18n';
+import { ui } from '@/i18n/ui';
+
+const locale = toLocale(Astro.currentLocale);
+const t = ui[locale].juegos;
 ---
 
 {
   juegos.length > 0 && (
     <Section
       id="juegos"
-      etiqueta="Steam"
-      titulo="A lo que juego"
-      intro="Lo que más horas se ha llevado."
+      etiqueta={t.eyebrow}
+      titulo={t.titulo}
+      intro={t.intro}
       fondo
     >
       {/* Fichas de ancho fijo en vez de rejilla: se ven igual de bien con
