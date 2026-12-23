@@ -14,7 +14,9 @@ puede compilar con `npm run build`. Ver [`retro/README.md`](retro/README.md).
 
 | Comando | Qué hace |
 |---|---|
-| `npm run retro:build` | Genera el sitio publicado en `dist-retro/` (lo mismo que hace la CI) |
+| `npm run retro:build` | Genera el sitio publicado en `dist-retro/` |
+| `npm run pdf` | Genera los CV en PDF (es/en) en `dist-retro/` (requiere `retro:build`) |
+| `npm run sitio` | `retro:build` + `pdf` — la cadena completa, igual que en CI |
 | `npm run retro:preview` | Sirve `dist-retro/` en local |
 | `npm run retro:check` | Comprobación de tipos y plantillas |
 
@@ -44,7 +46,7 @@ Para publicar: quita `borrador: true` (o ponlo a `false`) y haz push a `main`.
 - **[Astro 7](https://astro.build)** — sitio estático, cero JavaScript en el cliente.
 - **[Tailwind CSS 4](https://tailwindcss.com)** — vía `@tailwindcss/vite`.
 - **TypeScript** — todo el contenido está tipado en `src/data/`.
-- **Playwright** — imprime el CV en PDF durante el despliegue.
+- **Playwright** — imprime los CV en PDF (es/en) durante el despliegue.
 
 ## Desarrollo
 
@@ -57,8 +59,6 @@ npm run dev        # http://localhost:4321
 |---|---|
 | `npm run dev` | Servidor de desarrollo con recarga en caliente |
 | `npm run build` | Genera el sitio estático en `dist/` |
-| `npm run pdf` | Imprime `dist/cv-erick-graterol.pdf` desde la página `/cv` |
-| `npm run sitio` | `build` + `pdf` — la cadena completa, igual que en CI |
 | `npm run check` | Comprobación de tipos y plantillas |
 | `npm run imagenes` | Regenera `og-image.png` y `apple-touch-icon.png` |
 
@@ -82,6 +82,14 @@ Todo el texto vive en `src/data/`. No hace falta tocar los componentes:
 
 La web y el PDF leen de los mismos archivos, así que **no pueden desincronizarse**.
 
+### CV en PDF
+
+Los dos PDF (`cv-erick-graterol.pdf` y `cv-erick-graterol-en.pdf`) **no se editan
+a mano**: se generan en cada despliegue desde `src/data/` con la plantilla de dos
+columnas `retro/src/pages/cv-pdf/[lang].astro`. Para cambiar el contenido edita
+los datos; para cambiar el diseño, esa plantilla. La plantilla no se publica:
+el script la borra de `dist-retro/` después de imprimirla.
+
 ## Estructura
 
 ```
@@ -93,14 +101,15 @@ src/
   lib/          jsonld.ts — datos estructurados schema.org
   pages/        index · cv · 404 · proyectos/[slug]
   styles/       global.css — tokens de diseño y hoja de impresión
-public/         Fuentes, favicon, robots.txt, llms.txt, foto, imagen OG
+public/         Fuentes, favicon, robots.txt, foto, imagen OG
 scripts/        Generación del PDF y de las imágenes
 ```
 
 ## SEO
 
 - Datos estructurados `Person`, `WebSite`, `ProfilePage`, `CreativeWork` y `BreadcrumbList`.
-- `sitemap-index.xml` generado en cada build, `robots.txt`, canonicals y `llms.txt`.
+- `sitemap-index.xml` generado en cada build, `robots.txt` y canonicals.
+- `llms.txt` para agentes de IA, generado desde `src/data` (`retro/src/pages/llms.txt.ts`).
 - Open Graph y Twitter Card con imagen propia de 1200×630.
 - Sin JavaScript en el cliente, CSS crítico incrustado y tipografías autoalojadas.
 

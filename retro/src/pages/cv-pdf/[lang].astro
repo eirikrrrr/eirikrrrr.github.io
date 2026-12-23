@@ -1,0 +1,439 @@
+---
+/**
+ * Plantilla del CV en PDF (dos columnas, A4).
+ *
+ * No es una página del sitio: `scripts/generar-pdf.mjs` la imprime a
+ * `cv-erick-graterol.pdf` (es) y `cv-erick-graterol-en.pdf` (en) y después
+ * la borra de dist-retro/. Todo el contenido sale de src/data, así que para
+ * cambiar el PDF basta con editar esos archivos.
+ */
+import '@fontsource-variable/inter';
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/600.css';
+import '@fontsource/space-mono/400.css';
+import '@fontsource/space-mono/700.css';
+import { getPerfil } from '@/data/perfil';
+import { getExperiencia } from '@/data/experiencia';
+import { getProyectos } from '@/data/proyectos';
+import { getStack } from '@/data/stack';
+import type { Locale } from '@/i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'es' } }, { params: { lang: 'en' } }];
+}
+
+const locale = Astro.params.lang as Locale;
+const perfil = getPerfil(locale);
+const experiencia = getExperiencia(locale);
+const proyectos = getProyectos(locale);
+const stack = getStack(locale);
+
+const textos = {
+  es: {
+    contacto: 'Contacto',
+    email: 'Email',
+    web: 'Web',
+    github: 'GitHub',
+    ubicacion: 'Ubicación',
+    stack: 'Stack técnico',
+    idiomas: 'Idiomas',
+    personal: 'Datos personales',
+    situacion: 'Situación laboral',
+    disponibilidad: 'Disponibilidad',
+    perfil: 'Perfil',
+    experiencia: 'Experiencia',
+    proyectos: 'Proyectos destacados',
+  },
+  en: {
+    contacto: 'Contact',
+    email: 'Email',
+    web: 'Website',
+    github: 'GitHub',
+    ubicacion: 'Location',
+    stack: 'Tech stack',
+    idiomas: 'Languages',
+    personal: 'Personal',
+    situacion: 'Work status',
+    disponibilidad: 'Availability',
+    perfil: 'Profile',
+    experiencia: 'Experience',
+    proyectos: 'Featured projects',
+  },
+}[locale];
+
+/** Quita el protocolo y la barra final para mostrar la URL limpia. */
+const limpia = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+/** Ancho de la barra de idioma a partir del nivel («Nativo», «B1 — …»). */
+function nivelBarra(nivel: string): number {
+  if (/nativ/i.test(nivel)) return 100;
+  const mcer = nivel.match(/\b([ABC])([12])\b/);
+  if (!mcer) return 50;
+  const orden = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].indexOf(mcer[0]);
+  return Math.round(((orden + 1) / 6) * 90);
+}
+
+/** «B1 — intermedio» → «B1 · intermedio». */
+const nivelTexto = (nivel: string) => nivel.replace(/\s+—\s+/, ' · ');
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>CV · {perfil.nombre}</title>
+  </head>
+  <body>
+    <div class="fondo-lateral" aria-hidden="true"></div>
+    <div class="hoja">
+      <aside class="lateral">
+        <img class="foto" src="/profile-picture.jpg" alt="" />
+        <h1 class="nombre">{perfil.nombre}</h1>
+        <p class="rol">{perfil.rol}</p>
+
+        <section>
+          <h2>{textos.contacto}</h2>
+          <dl>
+            <dt>{textos.email}</dt>
+            <dd>{perfil.email}</dd>
+            <dt>{textos.web}</dt>
+            <dd>{limpia(perfil.sitio)}</dd>
+            <dt>{textos.github}</dt>
+            <dd>{limpia(perfil.github)}</dd>
+            <dt>{textos.ubicacion}</dt>
+            <dd>{perfil.ubicacion}</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>{textos.stack}</h2>
+          <dl>
+            {
+              stack.map((grupo) => (
+                <>
+                  <dt>{grupo.categoria}</dt>
+                  <dd>{grupo.items.join(' · ')}</dd>
+                </>
+              ))
+            }
+          </dl>
+        </section>
+
+        <section>
+          <h2>{textos.idiomas}</h2>
+          <ul class="idiomas">
+            {
+              perfil.idiomas.map((i) => (
+                <li>
+                  <span class="idioma">{i.idioma}</span>
+                  <span class="nivel">{nivelTexto(i.nivel)}</span>
+                  <span class="barra">
+                    <span style={`width:${nivelBarra(i.nivel)}%`} />
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section>
+          <h2>{textos.personal}</h2>
+          <dl>
+            <dt>{textos.situacion}</dt>
+            <dd>{perfil.permiso}</dd>
+            <dt>{textos.disponibilidad}</dt>
+            <dd>{perfil.disponibilidad} · {perfil.modalidad}</dd>
+          </dl>
+        </section>
+      </aside>
+
+      <main class="principal">
+        <section>
+          <h2>{textos.perfil}</h2>
+          {perfil.resumenCv.map((p) => <p class="resumen">{p}</p>)}
+        </section>
+
+        <section>
+          <h2>{textos.experiencia}</h2>
+          {
+            experiencia.map((puesto) => (
+              <article class="puesto">
+                <div class="puesto-meta">
+                  <h3>{puesto.cargo}</h3>
+                  <p>{puesto.empresa}</p>
+                  <p>{puesto.ubicacion}</p>
+                  <p>{puesto.periodo}</p>
+                </div>
+                <div>
+                  <ul class="logros">
+                    {puesto.logros.map((l) => <li>{l}</li>)}
+                  </ul>
+                  <p class="tecnologias">{puesto.tecnologias.join(' · ')}</p>
+                </div>
+              </article>
+            ))
+          }
+        </section>
+
+        <section>
+          <h2>{textos.proyectos}</h2>
+          {
+            proyectos.map((p) => (
+              <article class="proyecto">
+                <h3>{p.titulo}</h3>
+                <p>{p.gancho}</p>
+                <p class="tecnologias">{p.tecnologias.join(' · ')}</p>
+              </article>
+            ))
+          }
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  :root {
+    --lateral: 66mm;
+    --oscuro: #1c2431;
+    --acento: #2ec4b6;
+    --texto: #1f2937;
+    --suave: #4b5563;
+    --gris: #8a94a3;
+    --claro: #e5e9ef;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    width: 210mm;
+    font-family: 'Inter Variable', sans-serif;
+    font-size: 8.1pt;
+    line-height: 1.38;
+    color: var(--texto);
+    background: #fff;
+  }
+
+  /* Fondo fijo: en impresión se repite en cada página si el CV ocupa dos. */
+  .fondo-lateral {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--lateral);
+    background: var(--oscuro);
+  }
+
+  .hoja {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--lateral) 1fr;
+    min-height: 297mm;
+  }
+
+  h2,
+  h3,
+  .nombre {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  h2 {
+    font-size: 12.5pt;
+    font-weight: 600;
+    margin-bottom: 2.6mm;
+  }
+
+  h2::after {
+    content: '';
+    display: block;
+    width: 9mm;
+    height: 0.7mm;
+    margin-top: 1.6mm;
+    background: var(--acento);
+  }
+
+  /* ── Columna lateral ─────────────────────────────────────── */
+  .lateral {
+    padding: 8mm 6.5mm 7mm;
+    color: #fff;
+  }
+
+  .foto {
+    display: block;
+    width: 30mm;
+    height: 30mm;
+    margin: 0 auto 6mm;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.4mm solid var(--acento);
+  }
+
+  .nombre {
+    font-size: 19pt;
+    font-weight: 600;
+    line-height: 1.08;
+  }
+
+  .rol {
+    margin-top: 2mm;
+    font-family: 'Space Mono', monospace;
+    font-size: 8pt;
+    color: var(--acento);
+  }
+
+  .lateral section {
+    margin-top: 6.5mm;
+  }
+
+  .lateral dt {
+    margin-top: 2.4mm;
+    font-family: 'Space Mono', monospace;
+    font-size: 6.4pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--acento);
+  }
+
+  .lateral dt:first-child {
+    margin-top: 0;
+  }
+
+  .lateral dd {
+    font-size: 8pt;
+    color: var(--claro);
+    overflow-wrap: anywhere;
+  }
+
+  .idiomas {
+    list-style: none;
+  }
+
+  .idiomas li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1mm 0;
+    margin-bottom: 3mm;
+    font-size: 8pt;
+  }
+
+  .idiomas .nivel {
+    color: var(--claro);
+    font-size: 7.4pt;
+  }
+
+  .barra {
+    grid-column: 1 / -1;
+    height: 1.2mm;
+    border-radius: 1mm;
+    background: #3a4557;
+  }
+
+  .barra span {
+    display: block;
+    height: 100%;
+    border-radius: 1mm;
+    background: var(--acento);
+  }
+
+  /* ── Columna principal ───────────────────────────────────── */
+  .principal {
+    padding: 8mm 9mm 7mm 8mm;
+  }
+
+  .principal > section + section {
+    margin-top: 4.5mm;
+  }
+
+  .resumen {
+    color: var(--suave);
+  }
+
+  .resumen + .resumen {
+    margin-top: 2mm;
+  }
+
+  h3 {
+    font-size: 9.2pt;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--texto);
+  }
+
+  .puesto {
+    display: grid;
+    grid-template-columns: 34mm 1fr;
+    gap: 4.5mm;
+    break-inside: avoid;
+  }
+
+  .puesto + .puesto {
+    margin-top: 3.4mm;
+  }
+
+  .puesto-meta h3 {
+    margin-bottom: 1mm;
+  }
+
+  .puesto-meta p {
+    color: var(--suave);
+    font-size: 8pt;
+  }
+
+  .logros {
+    list-style: none;
+  }
+
+  .logros li {
+    position: relative;
+    padding-left: 3.6mm;
+    color: var(--suave);
+  }
+
+  .logros li + li {
+    margin-top: 0.6mm;
+  }
+
+  .logros li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.4mm;
+    width: 1.4mm;
+    height: 1.4mm;
+    border-radius: 50%;
+    background: var(--acento);
+  }
+
+  .tecnologias {
+    margin-top: 1mm;
+    font-family: 'Space Mono', monospace;
+    font-size: 6.8pt;
+    color: var(--gris);
+  }
+
+  .proyecto {
+    break-inside: avoid;
+  }
+
+  .proyecto + .proyecto {
+    margin-top: 2.2mm;
+  }
+
+  .proyecto p:not(.tecnologias) {
+    color: var(--suave);
+  }
+</style>

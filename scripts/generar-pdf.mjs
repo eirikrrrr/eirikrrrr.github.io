@@ -1,27 +1,33 @@
 /**
- * Genera el CV en PDF a partir de la página /cv ya construida.
+ * Genera los CV en PDF (español e inglés) a partir de la plantilla
+ * retro/src/pages/cv-pdf/[lang].astro ya construida en dist-retro/.
  *
- * El PDF y la web salen de la misma fuente de datos, así que no pueden
- * desincronizarse: al cambiar src/data/experiencia.ts, ambos se actualizan.
+ * Los PDF salen de src/data, igual que la web: para cambiarlos basta con
+ * editar esos archivos. Nunca hay que tocar un PDF a mano.
  *
- * Uso: node scripts/generar-pdf.mjs   (requiere `npm run build` antes)
+ * Uso: npm run retro:build && npm run pdf   (o directamente `npm run sitio`)
+ *
+ * Si el Chromium de Playwright no está instalado, se puede indicar otro con
+ * CHROMIUM_PATH=/ruta/a/chromium.
  */
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, rm } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { chromium } from 'playwright';
 
-const DIST = 'dist';
+const DIST = 'dist-retro';
 const PUERTO = 8099;
-// Solo el CV en español sale del sitio. El PDF en inglés lo mantiene Erick
-// como archivo propio (diseño de dos columnas) en public/cv-erick-graterol-en.pdf,
-// así que este script no debe regenerarlo ni pisarlo.
-const SALIDA = 'dist/cv-erick-graterol.pdf';
+
+const CVS = [
+  { pagina: '/cv-pdf/es.html', salida: `${DIST}/cv-erick-graterol.pdf` },
+  { pagina: '/cv-pdf/en.html', salida: `${DIST}/cv-erick-graterol-en.pdf` },
+];
 
 const TIPOS = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css',
   '.js': 'text/javascript',
+  '.woff': 'font/woff',
   '.woff2': 'font/woff2',
   '.jpg': 'image/jpeg',
   '.png': 'image/png',
@@ -45,24 +51,29 @@ const servidor = createServer(async (req, res) => {
 
 await new Promise((listo) => servidor.listen(PUERTO, '127.0.0.1', listo));
 
-const navegador = await chromium.launch();
+const navegador = await chromium.launch(
+  process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},
+);
 try {
-  const pagina = await navegador.newPage();
-  await pagina.goto(`http://127.0.0.1:${PUERTO}/cv.html`, { waitUntil: 'networkidle' });
-  // Sin esto se imprime la hoja de pantalla en lugar de la de impresión.
-  await pagina.emulateMedia({ media: 'print' });
-  await pagina.evaluate(() => document.fonts.ready);
-
-  await pagina.pdf({
-    path: SALIDA,
-    printBackground: true,
-    // Respeta el @page (A4 y márgenes) definido en global.css.
-    preferCSSPageSize: true,
-    tagged: true, // PDF accesible, legible por lectores de pantalla y ATS
-  });
+  for (const { pagina, salida } of CVS) {
+    const tab = await navegador.newPage();
+    await tab.goto(`http://127.0.0.1:${PUERTO}${pagina}`, { waitUntil: 'networkidle' });
+    await tab.emulateMedia({ media: 'print' });
+    await tab.evaluate(() => document.fonts.ready);
+    await tab.pdf({
+      path: salida,
+      printBackground: true,
+      // Respeta el @page (A4, sin márgenes) de la plantilla.
+      preferCSSPageSize: true,
+      tagged: true, // PDF accesible, legible por lectores de pantalla y ATS
+    });
+    await tab.close();
+    console.log(`Generado: ${salida}`);
+  }
 } finally {
   await navegador.close();
   servidor.close();
 }
 
-console.log(`Generado: ${SALIDA}`);
+// La plantilla solo sirve para imprimir: no se publica como página.
+await rm(join(DIST, 'cv-pdf'), { recursive: true, force: true });

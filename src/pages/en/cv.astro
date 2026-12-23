@@ -199,14 +199,12 @@ const contacto = [
         <dl class="mt-4 space-y-2 print:mt-2 print:space-y-1">
           {
             [
-              { clave: t.edad, valor: `${perfil.edad} ${t.anios}` },
-              { clave: t.nacionalidad, valor: perfil.nacionalidad },
               { clave: t.situacion, valor: perfil.permiso },
               {
                 clave: t.idiomas,
                 valor: perfil.idiomas.map((i) => `${i.idioma} (${i.nivel})`).join(' · '),
               },
-              { clave: t.disponibilidad, valor: `${perfil.modalidad} · ${perfil.ubicacion}` },
+              { clave: t.disponibilidad, valor: `${perfil.disponibilidad} · ${perfil.modalidad} · ${perfil.ubicacion}` },
             ].map((fila) => (
               <div class="flex flex-col gap-x-4 sm:flex-row">
                 <dt class="cv-tenue w-52 shrink-0 font-mono text-xs uppercase tracking-wide text-muted print:text-[9pt]">

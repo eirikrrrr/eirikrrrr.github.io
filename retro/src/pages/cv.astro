@@ -18,11 +18,9 @@ const proyectosPersonales = getProyectosPersonales(locale);
 const stack = getStack(locale);
 
 const datos = [
-  { clave: t.edad, valor: `${perfil.edad} ${t.anios}` },
-  { clave: t.nacionalidad, valor: perfil.nacionalidad },
   { clave: t.situacion, valor: perfil.permiso },
   { clave: t.idiomas, valor: perfil.idiomas.map((i) => `${i.idioma} (${i.nivel})`).join(' · ') },
-  { clave: t.disponibilidad, valor: `${perfil.modalidad} · ${perfil.ubicacion}` },
+  { clave: t.disponibilidad, valor: `${perfil.disponibilidad} · ${perfil.modalidad} · ${perfil.ubicacion}` },
 ];
 ---
 

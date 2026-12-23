@@ -10,7 +10,7 @@
     "check": "astro check",
     "pdf": "node scripts/generar-pdf.mjs",
     "imagenes": "node scripts/generar-imagenes.mjs",
-    "sitio": "npm run build && npm run pdf",
+    "sitio": "npm run retro:build && npm run pdf",
     "retro:dev": "astro dev --root retro",
     "retro:build": "astro build --root retro",
     "retro:preview": "astro preview --root retro",
@@ -29,6 +29,8 @@
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
     "@fontsource/vt323": "^5.3.0",
     "playwright": "^1.62.0",
     "typescript": "^6.0.3"
