@@ -26,7 +26,8 @@ export default defineConfig({
     locales: ['es', 'en'],
     routing: { prefixDefaultLocale: false },
   },
-  integrations: [sitemap()],
+  // La plantilla del PDF (/cv-pdf/*) se borra tras imprimirla: fuera del sitemap.
+  integrations: [sitemap({ filter: (url) => !url.includes('/cv-pdf/') })],
   markdown: {
     // Tema claro: los bloques de código del blog van sobre fondo blanco.
     shikiConfig: { theme: 'github-light', wrap: false },
