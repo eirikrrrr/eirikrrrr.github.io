@@ -27,7 +27,7 @@ export const experiencia: Puesto[] = [
     desde: '2025-01',
     hasta: null,
     resumen:
-      'Desarrollo las herramientas internas que automatizan el trabajo que el equipo de red hacía a mano.',
+      'Reincorporación a Somos Networking tras la etapa freelance, ahora como desarrollador. Construyo las herramientas internas que automatizan el trabajo que el equipo de red hacía a mano.',
     logros: [
       'Desarrollé un motor de conexión concurrente que opera por SSH sobre más de 10.000 equipos de red en una sola ejecución.',
       'Diseñé e implementé la base de datos y la API de inventario de red, que reúnen en una única fuente consultable información que antes estaba dispersa.',
@@ -66,7 +66,6 @@ export const experiencia: Puesto[] = [
       'Configuré y puse en marcha routers, switches, servidores y estaciones de trabajo con equipos MikroTik, Cisco y Juniper.',
       'Implementé y mantuve firewalls y enrutamiento dinámico con OSPF.',
       'Administré y diagnostiqué equipos de red en producción.',
-      'De esta etapa viene el criterio con el que hoy automatizo: conozco los puntos débiles del trabajo manual porque lo hice durante años.',
     ],
     tecnologias: ['MikroTik', 'Cisco', 'Juniper', 'OSPF', 'Firewalls', 'Servidores'],
   },
@@ -74,7 +73,7 @@ export const experiencia: Puesto[] = [
 
 /** Métricas del hero. Ajusta los números si no cuadran. */
 export const metricas = [
-  { valor: '2', unidad: 'años', etiqueta: 'desarrollando automatización de redes' },
+  { valor: '4', unidad: 'años', etiqueta: 'en redes, 2 de ellos automatizando' },
   { valor: '+10K', unidad: 'equipos', etiqueta: 'gestionados desde código' },
   { valor: '+10', unidad: 'servicios', etiqueta: 'en producción' },
 ] as const;
@@ -86,12 +85,12 @@ export const experienciaEn: Puesto[] = [
   {
     cargo: 'Internal Automation Developer',
     empresa: 'Somos Networking S.A',
-    ubicacion: 'Colombia · Remote',
+    ubicacion: 'Remote',
     periodo: '2025 — Present',
     desde: '2025-01',
     hasta: null,
     resumen:
-      'I build the internal tools that automate the work the network team used to do by hand.',
+      'Rejoined Somos Networking after my freelance period, now as a developer. I build the internal tools that automate the work the network team used to do by hand.',
     logros: [
       'Built a concurrent connection engine able to operate over more than 10,000 network devices via SSH in a single run.',
       'Designed and implemented the network inventory database and API, turning scattered information into a single queryable source of truth.',
@@ -130,14 +129,13 @@ export const experienciaEn: Puesto[] = [
       'Configuration and commissioning of routers, switches, servers and workstations on MikroTik, Cisco and Juniper equipment.',
       'Implemented and maintained firewall services and dynamic routing with OSPF.',
       'Administration and troubleshooting of network devices in production.',
-      'This stage shaped the judgment I bring to automation today: I know exactly what hurts, because I did it by hand.',
     ],
     tecnologias: ['MikroTik', 'Cisco', 'Juniper', 'OSPF', 'Firewalls', 'Servers'],
   },
 ];
 
 export const metricasEn = [
-  { valor: '2', unidad: 'years', etiqueta: 'building network automation' },
+  { valor: '4', unidad: 'years', etiqueta: 'in networking, 2 of them automating' },
   { valor: '+10K', unidad: 'devices', etiqueta: 'managed from code' },
   { valor: '+10', unidad: 'services', etiqueta: 'in production' },
 ] as const;

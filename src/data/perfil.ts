@@ -28,7 +28,7 @@ export const perfil = {
 
   // Resumen del CV. Tiene que sostenerse solo, sin el contexto de la web.
   resumenCv: [
-    'Desarrollador de automatización de redes con cuatro años de experiencia: dos configurando y administrando routers, switches, servidores, firewalls y OSPF en equipos MikroTik, Cisco y Juniper, y dos desarrollando el software que automatiza ese trabajo.',
+    'Desarrollador de automatización de redes con cuatro años en redes, dos de ellos automatizando: primero configuré y administré routers, switches, servidores, firewalls y OSPF en equipos MikroTik, Cisco y Juniper, y después pasé a desarrollar el software que automatiza ese trabajo.',
     'Me especializo en herramientas de operación a gran escala: conexión concurrente por SSH a más de diez mil equipos, inventarios de red que se alimentan de los propios dispositivos y se consultan por API, y generación automática de topología en el sistema de monitorización. Trabajo principalmente con Python y Go. Autodidacta: he aprendido resolviendo problemas reales en producción.',
   ],
 
@@ -104,7 +104,7 @@ export const perfilEn = {
     "I don't have a university degree. Everything I know I've learned by solving real problems in production, on networks that couldn't afford to go down.",
   ],
   resumenCv: [
-    'Network automation developer with two years of experience configuring and managing routers, switches, servers, firewalls and OSPF on MikroTik, Cisco and Juniper equipment, plus another two years building the software that automates that work.',
+    'Network automation developer with four years in networking, two of them in automation: I first configured and managed routers, switches, servers, firewalls and OSPF on MikroTik, Cisco and Juniper equipment, then moved on to building the software that automates that work.',
     "Specialised in large-scale operations tooling: concurrent SSH to more than ten thousand devices, network inventories fed directly from the devices themselves and exposed through an API, and automatic topology generation in the monitoring system. I work mainly with Python and Go. Self-taught: I've learned everything by solving problems in production.",
   ],
   nacionalidad: 'Venezuelan',
