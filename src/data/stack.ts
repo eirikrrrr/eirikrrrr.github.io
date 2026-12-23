@@ -48,7 +48,7 @@ export const especialidades = [
     titulo: 'Backend y APIs',
     descripcion:
       'Servicios y bases de datos que convierten información dispersa en datos consultables, desde el diseño del esquema hasta el endpoint en producción.',
-    items: ['FastAPI', 'Django', 'PostgreSQL', 'Go'],
+    items: ['FastAPI', 'Django', 'PostgreSQL', 'MariaDB', 'Go'],
   },
   {
     titulo: 'Agentes de IA',
@@ -85,7 +85,7 @@ export const especialidadesEn = [
     titulo: 'Backend & APIs',
     descripcion:
       'Services and databases that turn scattered information into queryable data, from schema design to the production endpoint.',
-    items: ['FastAPI', 'Django', 'PostgreSQL', 'Go'],
+    items: ['FastAPI', 'Django', 'PostgreSQL', 'MariaDB', 'Go'],
   },
   {
     titulo: 'AI agents',

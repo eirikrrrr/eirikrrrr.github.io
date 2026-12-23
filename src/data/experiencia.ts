@@ -34,7 +34,7 @@ export const experiencia: Puesto[] = [
       'Automaticé la generación de los mapas de topología en Zabbix, que antes se dibujaban a mano.',
       'Escribí scripts de configuración masiva que aplican el mismo cambio, de forma reproducible, sobre parques completos de equipos.',
     ],
-    tecnologias: ['Python', 'SSH', 'FastAPI', 'PostgreSQL', 'Zabbix', 'Go'],
+    tecnologias: ['Python', 'SSH', 'FastAPI', 'PostgreSQL', 'MariaDB', 'Zabbix', 'Go'],
   },
   {
     cargo: 'Desarrollador Freelance',
@@ -51,7 +51,7 @@ export const experiencia: Puesto[] = [
       'Automaticé tareas de operación que antes se hacían equipo por equipo.',
       'Trabajé directamente con cada cliente: toma de requisitos, entregas e iteraciones sin intermediarios.',
     ],
-    tecnologias: ['Python', 'FastAPI', 'PostgreSQL', 'Go', 'Slack API', 'Discord API'],
+    tecnologias: ['Python', 'FastAPI', 'PostgreSQL', 'MariaDB', 'Go', 'Slack API', 'Discord API'],
   },
   {
     cargo: 'Configurador de dispositivos de red',
@@ -97,7 +97,7 @@ export const experienciaEn: Puesto[] = [
       'Automated topology-map generation in Zabbix, eliminating manual drawing on the canvas.',
       'Wrote mass-configuration scripts that apply the same change reproducibly across entire fleets of equipment.',
     ],
-    tecnologias: ['Python', 'SSH', 'FastAPI', 'PostgreSQL', 'Zabbix', 'Go'],
+    tecnologias: ['Python', 'SSH', 'FastAPI', 'PostgreSQL', 'MariaDB', 'Zabbix', 'Go'],
   },
   {
     cargo: 'Freelance Developer',
@@ -114,7 +114,7 @@ export const experienciaEn: Puesto[] = [
       'Automated operational tasks that were previously done device by device.',
       'Direct client contact: requirements gathering, delivery and iteration with no middlemen.',
     ],
-    tecnologias: ['Python', 'FastAPI', 'PostgreSQL', 'Go', 'Slack API', 'Discord API'],
+    tecnologias: ['Python', 'FastAPI', 'PostgreSQL', 'MariaDB', 'Go', 'Slack API', 'Discord API'],
   },
   {
     cargo: 'Network Device Configurator',
