@@ -101,14 +101,15 @@ src/
   lib/          jsonld.ts — datos estructurados schema.org
   pages/        index · cv · 404 · proyectos/[slug]
   styles/       global.css — tokens de diseño y hoja de impresión
-public/         Fuentes, favicon, robots.txt, llms.txt, foto, imagen OG
+public/         Fuentes, favicon, robots.txt, foto, imagen OG
 scripts/        Generación del PDF y de las imágenes
 ```
 
 ## SEO
 
 - Datos estructurados `Person`, `WebSite`, `ProfilePage`, `CreativeWork` y `BreadcrumbList`.
-- `sitemap-index.xml` generado en cada build, `robots.txt`, canonicals y `llms.txt`.
+- `sitemap-index.xml` generado en cada build, `robots.txt` y canonicals.
+- `llms.txt` para agentes de IA, generado desde `src/data` (`retro/src/pages/llms.txt.ts`).
 - Open Graph y Twitter Card con imagen propia de 1200×630.
 - Sin JavaScript en el cliente, CSS crítico incrustado y tipografías autoalojadas.
 

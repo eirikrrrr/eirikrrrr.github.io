@@ -47,6 +47,15 @@ export const perfil = {
     { idioma: 'Español', nivel: 'Nativo' },
     { idioma: 'Inglés', nivel: 'B1 — intermedio' },
   ],
+  formacion: 'Autodidacta, sin titulación universitaria',
+  // Puestos a los que optas. Los usa llms.txt para que los agentes de IA
+  // sepan con qué ofertas encajas.
+  puestosObjetivo: [
+    'Network Automation Engineer',
+    'NetDevOps Engineer',
+    'Desarrollador Python (redes / infraestructura)',
+    'Desarrollador backend (Python, Go)',
+  ],
 
   // ── Contacto ──────────────────────────────────────────────────
   email: 'erickgraterolbarico@gmail.com',
@@ -108,12 +117,20 @@ export const perfilEn = {
     "Specialised in large-scale operations tooling: concurrent SSH to more than ten thousand devices, network inventories fed directly from the devices themselves and exposed through an API, and automatic topology generation in the monitoring system. I work mainly with Python and Go. Self-taught: I've learned everything by solving problems in production.",
   ],
   nacionalidad: 'Venezuelan',
+  ubicacion: 'Valencia, Spain',
   permiso: 'Residence and work permit in Spain (TIE/NIE)',
   disponibilidad: 'Available to start',
   modalidad: 'Remote or hybrid',
   idiomas: [
     { idioma: 'Spanish', nivel: 'Native' },
     { idioma: 'English', nivel: 'B1 — intermediate' },
+  ],
+  formacion: 'Self-taught, no university degree',
+  puestosObjetivo: [
+    'Network Automation Engineer',
+    'NetDevOps Engineer',
+    'Python Developer (networking / infrastructure)',
+    'Backend Developer (Python, Go)',
   ],
   cvPdf: '/cv-erick-graterol-en.pdf',
   descripcion:
